@@ -75,9 +75,6 @@ export function ParticipantLoginPage() {
         </form>
 
         <div className="border-t border-antique-gold/20 pt-4 text-center space-y-2 text-xs text-ivory-muted">
-          <p>
-            Demo sample delegate ID: <code className="text-gold">AV27-000001</code>
-          </p>
           <div className="flex items-center justify-center gap-4">
             <Link to="/register" className="text-gold hover:underline">
               New Registration

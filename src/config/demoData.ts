@@ -528,67 +528,9 @@ export const DEMO_ANNOUNCEMENTS: AnnouncementItem[] = [
   },
 ];
 
-export const DEMO_REGISTRATIONS: RegistrationRecord[] = [
-  {
-    id: 'reg-demo-1',
-    registration_code: 'AV27-000001',
-    verification_token: 'avian27-demo-token-000001-crown',
-    participant_name: 'Demo Delegate (Sample Record)',
-    email: 'demo.participant@avian2027.example',
-    phone: '9000000001',
-    college_name: 'Sample Management Institute, Thanjavur',
-    department: 'Management Studies',
-    degree: 'MBA',
-    year_of_study: '2nd Year',
-    event_ids: ['evt-the-crown', 'evt-market-mafia'],
-    event_titles: ['The Crown — Best Manager', 'Market Mafia — Marketing'],
-    teams: [
-      {
-        event_id: 'evt-market-mafia',
-        event_title: 'Market Mafia — Marketing',
-        team_name: 'House Crimson (Demo)',
-        leader_name: 'Demo Delegate (Sample Record)',
-        leader_email: 'demo.participant@avian2027.example',
-        leader_phone: '9000000001',
-        college_name: 'Sample Management Institute, Thanjavur',
-        members: [
-          {
-            member_name: 'Demo Delegate (Sample Record)',
-            member_phone: '9000000001',
-            is_leader: true,
-          },
-          {
-            member_name: 'Demo Teammate Two',
-            member_phone: '9000000002',
-            is_leader: false,
-          },
-        ],
-      },
-    ],
-    status: 'confirmed',
-    payment_mode: 'free',
-    payment_status: 'not_required',
-    total_fee_inr: 0,
-    checked_in: false,
-    is_demo: true,
-    created_at: '2026-12-08T09:15:00.000Z',
-  },
-];
+export const DEMO_REGISTRATIONS: RegistrationRecord[] = [];
 
-export const DEMO_CERTIFICATES: CertificateRecord[] = [
-  {
-    id: 'cert-demo-1',
-    certificate_code: 'AV27-CERT-DEMO01',
-    registration_id: 'reg-demo-1',
-    registration_code: 'AV27-000001',
-    recipient_name: 'Demo Delegate (Sample Record)',
-    college_name: 'Sample Management Institute, Thanjavur',
-    event_title: 'The Crown — Best Manager',
-    certificate_type: 'participation',
-    issued_at: '2026-12-09T04:00:00.000Z',
-    is_revoked: false,
-  },
-];
+export const DEMO_CERTIFICATES: CertificateRecord[] = [];
 
 export const DEMO_AUDIT_LOGS: AuditLogEntry[] = [
   {

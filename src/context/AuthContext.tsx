@@ -14,7 +14,7 @@ interface AuthContextValue {
   session: AuthSession | null;
   loading: boolean;
   loginParticipant: (emailOrCode: string) => Promise<RegistrationRecord>;
-  loginStaff: (email: string, password: string, demoRole?: AppRole) => Promise<AuthSession>;
+  loginStaff: (email: string, password: string) => Promise<AuthSession>;
   logout: () => Promise<void>;
   hasRole: (roles: AppRole[]) => boolean;
 }
@@ -76,45 +76,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return reg;
   }, []);
 
-  const loginStaff = useCallback(
-    async (email: string, password: string, demoRole: AppRole = 'super_admin'): Promise<AuthSession> => {
-      if (supabase) {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error || !data.user) throw new Error(error?.message || 'Invalid staff credentials.');
-        const { data: roleRow } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', data.user.id)
-          .maybeSingle();
-        const role = (roleRow?.role as AppRole | undefined) || 'participant';
-        if (role === 'participant') {
-          await supabase.auth.signOut();
-          throw new Error('This account does not have staff or administrator permissions.');
-        }
-        const next: AuthSession = {
-          email: data.user.email || email,
-          name: (data.user.user_metadata?.full_name as string | undefined) || email.split('@')[0],
-          role,
-        };
-        setSession(next);
-        window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
-        return next;
-      }
-
-      if (!email.includes('@') || password.trim().length < 4) {
-        throw new Error('Enter a valid staff email and access passcode (min 4 characters in Demo Mode).');
-      }
-      const next: AuthSession = {
-        email: email.trim(),
-        name: email.split('@')[0].replace(/[._-]/g, ' '),
-        role: demoRole,
-      };
-      setSession(next);
-      window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
-      return next;
-    },
-    []
-  );
+  const loginStaff = useCallback(async (email: string, password: string): Promise<AuthSession> => {
+    if (!supabase) {
+      throw new Error('Supabase authentication is not configured.');
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error || !data.user) throw new Error(error?.message || 'Invalid staff credentials.');
+    const { data: roleRow } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', data.user.id)
+      .maybeSingle();
+    const role = (roleRow?.role as AppRole | undefined) || 'participant';
+    if (role === 'participant') {
+      await supabase.auth.signOut();
+      throw new Error('This account does not have staff or administrator permissions.');
+    }
+    const next: AuthSession = {
+      email: data.user.email || email,
+      name: (data.user.user_metadata?.full_name as string | undefined) || email.split('@')[0],
+      role,
+    };
+    setSession(next);
+    window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+    return next;
+  }, []);
 
   const logout = useCallback(async () => {
     if (supabase) {

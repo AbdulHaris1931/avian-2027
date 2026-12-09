@@ -3,25 +3,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Shield, AlertCircle } from 'lucide-react';
 import { BRAND_ASSETS } from '@/config/site';
 import { useAuth } from '@/context/AuthContext';
-import { avianService } from '@/services/avianService';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import type { AppRole } from '@/types/avian';
-
-const STAFF_ROLES: Array<{ value: AppRole; label: string }> = [
-  { value: 'super_admin', label: 'Super Administrator' },
-  { value: 'faculty_coordinator', label: 'Faculty Coordinator' },
-  { value: 'student_coordinator', label: 'Student Coordinator' },
-  { value: 'volunteer', label: 'Volunteer (Check-In Only)' },
-];
 
 export function AdminLoginPage() {
   const { loginStaff } = useAuth();
   const navigate = useNavigate();
-  const isLive = avianService.isLiveBackend();
 
-  const [email, setEmail] = useState(isLive ? '' : 'admin@avasc.edu.in');
-  const [password, setPassword] = useState(isLive ? '' : 'avian2027');
-  const [demoRole, setDemoRole] = useState<AppRole>('super_admin');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -32,7 +21,7 @@ export function AdminLoginPage() {
     setError('');
     setLoading(true);
     try {
-      const session = await loginStaff(email, password, demoRole);
+      const session = await loginStaff(email, password);
       navigate(session.role === 'volunteer' ? '/admin/scanner' : '/admin/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed.');
@@ -47,18 +36,12 @@ export function AdminLoginPage() {
         <div className="text-center space-y-2">
           <img src={BRAND_ASSETS.avianCrest} alt="AVIAN 2027" className="mx-auto h-14 w-14 object-contain" />
           <h1 className="font-heading text-xl font-bold text-champagne tracking-[0.12em] uppercase">
-            Admin & Staff Console
+            Admin &amp; Staff Console
           </h1>
           <p className="text-xs text-ivory-muted">
             Authorized organizing committee access for AVIAN 2027.
           </p>
         </div>
-
-        {!isLive && (
-          <div className="border border-gold/40 bg-surface-elevated p-3 text-xs text-champagne rounded-md">
-            <strong>Demo Preview Mode:</strong> Supabase credentials are not configured yet. Select a staff role below to test RBAC permissions locally.
-          </div>
-        )}
 
         {error && (
           <div className="flex items-start gap-2.5 border border-ruby bg-burgundy/70 p-3 text-xs text-ivory rounded-md">
@@ -76,9 +59,11 @@ export function AdminLoginPage() {
               id="staff-email"
               type="email"
               required
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-antique-gold/40 bg-obsidian px-3.5 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+              placeholder="Enter authorized email"
+              className="w-full rounded-md border border-antique-gold/40 bg-obsidian px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory-muted/50 focus:border-gold focus:outline-none"
             />
           </div>
 
@@ -90,31 +75,13 @@ export function AdminLoginPage() {
               id="staff-password"
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-antique-gold/40 bg-obsidian px-3.5 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+              placeholder="Enter password"
+              className="w-full rounded-md border border-antique-gold/40 bg-obsidian px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory-muted/50 focus:border-gold focus:outline-none"
             />
           </div>
-
-          {!isLive && (
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="staff-role" className="text-xs font-medium text-ivory">
-                Demo Access Role
-              </label>
-              <select
-                id="staff-role"
-                value={demoRole}
-                onChange={(e) => setDemoRole(e.target.value as AppRole)}
-                className="w-full rounded-md border border-antique-gold/40 bg-obsidian px-3.5 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
-              >
-                {STAFF_ROLES.map((r) => (
-                  <option key={r.value} value={r.value}>
-                    {r.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
 
           <button
             type="submit"
