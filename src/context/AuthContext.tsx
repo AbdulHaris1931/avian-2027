@@ -22,16 +22,28 @@ interface AuthContextValue {
 const SESSION_KEY = 'avian27_session_v1';
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function safeReadSession(): AuthSession | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_KEY);
+    return raw ? (JSON.parse(raw) as AuthSession) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeWriteSession(value: AuthSession | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (value) window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(value));
+    else window.sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Ignore storage errors in Safari Private Mode or restricted in-app WebViews
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [session, setSession] = useState<AuthSession | null>(() => {
-    if (typeof window === 'undefined') return null;
-    try {
-      const raw = window.sessionStorage.getItem(SESSION_KEY);
-      return raw ? (JSON.parse(raw) as AuthSession) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [session, setSession] = useState<AuthSession | null>(safeReadSession);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -54,9 +66,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             role: (roleRow?.role as AppRole | undefined) || 'participant',
           };
           setSession(next);
-          window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+          safeWriteSession(next);
         }
       })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 
@@ -72,7 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       registrationCode: reg.registration_code,
     };
     setSession(next);
-    window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+    safeWriteSession(next);
     return reg;
   }, []);
 
@@ -98,7 +111,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       role,
     };
     setSession(next);
-    window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+    safeWriteSession(next);
     return next;
   }, []);
 
@@ -107,7 +120,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await supabase.auth.signOut().catch(() => {});
     }
     setSession(null);
-    window.sessionStorage.removeItem(SESSION_KEY);
+    safeWriteSession(null);
   }, []);
 
   const hasRole = useCallback(

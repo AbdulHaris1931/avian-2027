@@ -11,12 +11,11 @@ export default defineConfig({
     },
   },
   build: {
-    target: 'es2022',
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     rollupOptions: {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-motion': ['gsap', 'motion'],
           'vendor-forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
           'vendor-charts': ['recharts'],
           'vendor-docs': ['jspdf', 'qrcode', 'xlsx'],

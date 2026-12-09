@@ -297,7 +297,11 @@ export function RegisterPage() {
       });
 
       await refresh();
-      window.sessionStorage.setItem('avian27_last_registration', JSON.stringify(record));
+      try {
+        window.sessionStorage.setItem('avian27_last_registration', JSON.stringify(record));
+      } catch {
+        // Safe fallback for private/in-app browsers
+      }
       navigate(`/registration/success?code=${encodeURIComponent(record.registration_code)}`, {
         state: { registration: record },
       });
