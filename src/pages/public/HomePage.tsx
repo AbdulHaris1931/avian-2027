@@ -1,8 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 import {
   ChevronDown,
   Trophy,
@@ -16,18 +13,12 @@ import {
   Users,
   Calendar,
   ArrowRight,
-  Play,
 } from 'lucide-react';
 import { BRAND_ASSETS, GENERAL_RULES_SECTIONS } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
-import { CrimsonEmbers } from '@/components/cinematic/CrimsonEmbers';
 import { CornerFiligree, OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
-import { MagneticWrap } from '@/components/cinematic/MagneticButton';
-import { HeroCrestStage } from '@/components/cinematic/HeroCrestStage';
 import { EventPosterCard } from '@/components/events/EventPosterCard';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface CountdownParts {
   days: string;
@@ -57,9 +48,6 @@ function computeCountdown(targetIso: string | null): CountdownParts | null {
 
 export function HomePage() {
   const { config, events, schedules, coordinators, results, faqs } = useSite();
-  const reduceMotion = useReducedMotion();
-  const rootRef = useRef<HTMLDivElement | null>(null);
-  const timelineSpineRef = useRef<HTMLDivElement | null>(null);
 
   useDocumentMeta({
     title: 'The Crimson Serpent Kingdom — Official Management Meet',
@@ -68,7 +56,6 @@ export function HomePage() {
     eventConfig: config,
   });
 
-  // Live countdown ticker (only active when official event_date is configured)
   const [countdown, setCountdown] = useState<CountdownParts | null>(() =>
     computeCountdown(config.event_date)
   );
@@ -82,232 +69,74 @@ export function HomePage() {
   const [openRule, setOpenRule] = useState<string>(GENERAL_RULES_SECTIONS[0].id);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
 
-  // 3D mouse-responsive parallax & tilt for HeroCrestStage (MotionValues — zero re-renders)
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const crestX = useSpring(mouseX, { stiffness: 90, damping: 20 });
-  const crestY = useSpring(mouseY, { stiffness: 90, damping: 20 });
-  const rotateX = useSpring(tiltX, { stiffness: 85, damping: 22 });
-  const rotateY = useSpring(tiltY, { stiffness: 85, damping: 22 });
-
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (reduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(nx * 20);
-    mouseY.set(ny * 14);
-    tiltY.set(nx * 10);
-    tiltX.set(-ny * 8);
-  };
-
-  const handleHeroMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-    tiltX.set(0);
-    tiltY.set(0);
-  };
-
-  // GSAP ScrollTrigger choreographed reveals + staggered posters + scroll-drawn timeline spine
-  useEffect(() => {
-    if (reduceMotion || !rootRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-section').forEach((section) => {
-        gsap.fromTo(
-          section,
-          { opacity: 0, y: 36 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 84%',
-              once: true,
-            },
-          }
-        );
-      });
-
-      const posterCards = gsap.utils.toArray<HTMLElement>('.poster-card');
-      if (posterCards.length > 0) {
-        gsap.fromTo(
-          posterCards,
-          { opacity: 0, y: 36, scale: 0.97 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.72,
-            stagger: 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: '#battleground',
-              start: 'top 76%',
-              once: true,
-            },
-          }
-        );
-      }
-
-      const treasureCards = gsap.utils.toArray<HTMLElement>('.treasure-card');
-      if (treasureCards.length > 0) {
-        gsap.fromTo(
-          treasureCards,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            stagger: 0.14,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: '.treasures-grid',
-              start: 'top 80%',
-              once: true,
-            },
-          }
-        );
-      }
-
-      if (timelineSpineRef.current) {
-        gsap.fromTo(
-          timelineSpineRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.timeline-container',
-              start: 'top 72%',
-              end: 'bottom 68%',
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-    }, rootRef);
-    return () => ctx.revert();
-  }, [reduceMotion, events.length]);
-
   return (
-    <div ref={rootRef} className="bg-obsidian text-ivory">
+    <div className="bg-obsidian text-ivory">
       {/* ================================================================= */}
       {/* SECTION 01 — THE KINGDOM / HERO                                   */}
       {/* ================================================================= */}
-      <section
-        onMouseMove={handleHeroMouseMove}
-        onMouseLeave={handleHeroMouseLeave}
-        className="relative min-h-[calc(100dvh-118px)] lg:min-h-[calc(100dvh-150px)] flex items-center justify-center overflow-hidden bg-void px-4 sm:px-6 lg:px-8 py-8 sm:py-14"
-      >
-        {/* Layered Crimson Smoke & Atmospheric Backlight */}
+      <section className="relative min-h-[calc(100dvh-118px)] lg:min-h-[calc(100dvh-150px)] flex items-center justify-center overflow-hidden bg-void px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+        {/* Clean Static Crimson Atmospheric Backlight */}
         <div
           aria-hidden="true"
-          className="animate-crimson-drift pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[540px] sm:h-[780px] sm:w-[780px] rounded-full blur-[115px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[480px] w-[480px] sm:h-[680px] sm:w-[680px] rounded-full blur-[105px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(146,11,11,0.52) 0%, rgba(56,6,6,0.38) 45%, rgba(0,0,0,0) 74%)',
+              'radial-gradient(circle, rgba(146,11,11,0.44) 0%, rgba(56,6,6,0.3) 46%, rgba(0,0,0,0) 74%)',
           }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.11),transparent_55%)]"
-        />
-        <CrimsonEmbers density={40} />
 
         {/* Architectural Corner Filigree */}
         <div className="pointer-events-none absolute inset-4 sm:inset-8 border border-antique-gold/20">
           <CornerFiligree />
         </div>
 
-        {/* Replay Intro Trigger (discreet top-right royal badge on sm+) */}
-        {!reduceMotion && (
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('avian:replay-intro'))}
-            className="hidden sm:inline-flex absolute top-8 right-8 sm:top-11 sm:right-11 z-20 items-center gap-1.5 border border-antique-gold/40 bg-obsidian/80 px-3 py-1.5 font-heading text-[10px] tracking-[0.2em] text-champagne uppercase hover:border-gold hover:text-gold transition-colors cursor-pointer"
-          >
-            <Play className="h-3 w-3 fill-current" />
-            Title Reveal
-          </button>
-        )}
-
         {/* Central Crest Stage */}
         <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center text-center">
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-gold uppercase"
-          >
+          <p className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-gold uppercase">
             Department of Management Studies
-          </motion.p>
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, letterSpacing: '0.75em' }}
-            animate={{ opacity: 1, letterSpacing: '0.55em' }}
-            transition={{ duration: 0.9, delay: 0.15 }}
-            className="mt-1.5 font-heading text-[11px] sm:text-xs text-ivory/80 uppercase"
-          >
+          </p>
+          <p className="mt-1.5 font-heading text-[11px] sm:text-xs tracking-[0.55em] text-ivory/80 uppercase">
             P R E S E N T S
-          </motion.p>
+          </p>
 
-          {/* AAA 3D Baroque Seal & Untouched AVIAN 2027 Crest */}
-          <HeroCrestStage
-            crestX={crestX}
-            crestY={crestY}
-            rotateX={rotateX}
-            rotateY={rotateY}
-          />
+          {/* Official Untouched AVIAN 2027 Crest */}
+          <div className="relative my-5 sm:my-7">
+            <img
+              src={BRAND_ASSETS.avianCrest}
+              alt="AVIAN 2027 — Official Crimson Serpent and Golden Crown Crest"
+              className="relative h-56 w-56 sm:h-72 sm:w-72 md:h-80 md:w-80 lg:h-[340px] lg:w-[340px] object-contain drop-shadow-[0_18px_45px_rgba(0,0,0,0.92)] select-none"
+            />
+          </div>
 
-          <motion.h1
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.25 }}
-            className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.02em] text-gold-shimmer leading-[1.15] pb-1"
-          >
+          <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.02em] text-champagne leading-[1.15]">
             {config.primary_tagline}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.4 }}
-            className="mt-3 max-w-xl text-sm sm:text-base text-ivory-muted leading-relaxed"
-          >
+          <p className="mt-3 max-w-xl text-sm sm:text-base text-ivory-muted leading-relaxed">
             An arena where ambition meets strategy, talent meets opportunity, and leaders rise above the rest.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.55 }}
-            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
-          >
-            <MagneticWrap>
-              <Link
-                to="/register"
-                className="animate-gold-sweep inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all whitespace-nowrap w-full sm:w-auto shadow-[0_0_28px_rgba(212,175,55,0.28)]"
-              >
-                Claim Your Throne — Register Now
-              </Link>
-            </MagneticWrap>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <Link
+              to="/register"
+              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all whitespace-nowrap w-full sm:w-auto"
+            >
+              Claim Your Throne — Register Now
+            </Link>
             <a
               href="#battleground"
               className="inline-flex items-center justify-center gap-2 border border-antique-gold/65 bg-obsidian/85 px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.18em] text-champagne uppercase rounded-xs hover:border-gold hover:bg-burgundy/40 transition-colors whitespace-nowrap w-full sm:w-auto"
             >
               Explore the Battleground
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ================================================================= */}
       {/* SECTION 02 — THE ROYAL COUNTDOWN                                  */}
       {/* ================================================================= */}
-      <section className="reveal-section relative border-y border-antique-gold/30 bg-serpent-scales py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <section className="relative border-y border-antique-gold/30 bg-serpent-scales py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1100px] text-center">
           <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[0.14em] text-champagne uppercase">
             The Royal Countdown
@@ -325,9 +154,9 @@ export function HomePage() {
                 ].map((unit) => (
                   <div
                     key={unit.label}
-                    className="bg-obsidian border-engraved py-6 px-4 flex flex-col items-center hover:border-gold/65 transition-colors"
+                    className="bg-obsidian border-engraved py-6 px-4 flex flex-col items-center"
                   >
-                    <span className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold-shimmer tabular-nums">
+                    <span className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold-metallic tabular-nums">
                       {unit.value}
                     </span>
                     <span className="mt-2 font-heading text-[11px] tracking-[0.26em] text-ivory-muted uppercase">
@@ -356,9 +185,9 @@ export function HomePage() {
               </div>
             </>
           ) : (
-            <div className="mx-auto mt-8 max-w-2xl bg-obsidian/90 border-engraved p-8 sm:p-10 relative overflow-hidden">
+            <div className="mx-auto mt-8 max-w-2xl bg-obsidian/90 border-engraved p-8 sm:p-10 relative">
               <CornerFiligree />
-              <p className="font-display text-2xl sm:text-3xl text-gold-shimmer tracking-[0.14em]">
+              <p className="font-display text-2xl sm:text-3xl text-gold-metallic tracking-[0.14em]">
                 COMING SOON
               </p>
               <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
@@ -375,11 +204,11 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 03 — THE LEGACY / ABOUT                                   */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian">
+      <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian">
         <div className="mx-auto max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-5 space-y-6">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.08em] text-champagne leading-tight">
-              The Legacy of <span className="text-gold-shimmer">AVIAN</span>
+              The Legacy of <span className="text-gold-metallic">AVIAN</span>
             </h2>
             <p className="font-editorial italic text-2xl text-gold leading-snug pb-1">
               “Power is earned through strategy, composure, and decisive leadership.”
@@ -433,7 +262,7 @@ export function HomePage() {
       {/* ================================================================= */}
       <section
         id="battleground"
-        className="reveal-section py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25"
+        className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25"
       >
         <div className="mx-auto max-w-[1360px]">
           <div className="max-w-2xl">
@@ -470,7 +299,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 05 — THE ROYAL TREASURES                                  */}
       {/* ================================================================= */}
-      <section className="reveal-section relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-serpent-scales border-t border-antique-gold/25 overflow-hidden">
+      <section className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-serpent-scales border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1360px]">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -482,15 +311,15 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="treasures-grid mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             {config.prizes_list.map((prize, idx) => {
               const Icon = idx === 0 ? Trophy : idx === 1 ? Crown : Award;
               return (
                 <div
                   key={prize.title}
-                  className="treasure-card group relative bg-obsidian/95 border-engraved p-8 text-center flex flex-col items-center transition-all duration-500 hover:border-gold/75 hover:-translate-y-1"
+                  className="bg-obsidian/95 border-engraved p-8 text-center flex flex-col items-center"
                 >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-linear-to-b from-burgundy to-obsidian text-gold shadow-[0_0_32px_rgba(212,175,55,0.22)] transition-transform duration-500 group-hover:scale-110">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-linear-to-b from-burgundy to-obsidian text-gold">
                     <Icon className="h-7 w-7 stroke-[1.5]" />
                   </div>
                   <p className="mt-5 font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
@@ -510,7 +339,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 06 — THE ROYAL TIMELINE                                   */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
+      <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1000px]">
           <div className="text-center mb-14">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -522,25 +351,14 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="timeline-container relative ml-4 sm:ml-6 space-y-8 pl-8 sm:pl-10">
-            {/* Static track + Scroll-drawn gold spine */}
-            <div
-              aria-hidden="true"
-              className="absolute left-0 top-0 bottom-0 w-px bg-antique-gold/25"
-            />
-            <div
-              ref={timelineSpineRef}
-              aria-hidden="true"
-              className="absolute left-0 top-0 bottom-0 w-[2px] origin-top bg-linear-to-b from-crimson via-gold to-champagne shadow-[0_0_12px_rgba(212,175,55,0.5)]"
-            />
-
+          <div className="relative border-l border-antique-gold/45 ml-4 sm:ml-6 space-y-8 pl-8 sm:pl-10">
             {schedules.map((item, idx) => (
-              <div key={item.id} className="relative group">
+              <div key={item.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[40px] sm:-left-[48px] top-1.5 flex h-4 w-4 items-center justify-center rotate-45 border border-gold bg-crimson transition-transform duration-300 group-hover:scale-125"
+                  className="absolute -left-[41px] sm:-left-[49px] top-1.5 flex h-4 w-4 items-center justify-center rotate-45 border border-gold bg-crimson"
                 />
-                <div className="bg-dark-marble border-engraved p-5 sm:p-6 transition-colors duration-300 hover:border-gold/65">
+                <div className="bg-dark-marble border-engraved p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-heading text-xs tracking-[0.2em] text-gold uppercase">
                       Phase 0{idx + 1} · {item.start_time}
@@ -564,7 +382,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 07 — THE ROYAL CODE (RULES & BROCHURE)                    */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
+      <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-5">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-champagne">
@@ -595,7 +413,7 @@ export function HomePage() {
             {GENERAL_RULES_SECTIONS.map((sec) => {
               const isOpen = openRule === sec.id;
               return (
-                <div key={sec.id} className="border border-antique-gold/30 bg-[#0E0808] transition-colors hover:border-gold/55">
+                <div key={sec.id} className="border border-antique-gold/30 bg-[#0E0808]">
                   <button
                     type="button"
                     onClick={() => setOpenRule(isOpen ? '' : sec.id)}
@@ -606,7 +424,7 @@ export function HomePage() {
                       {sec.title}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-gold transition-transform duration-300 ${
+                      className={`h-4 w-4 text-gold transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -631,7 +449,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 08 — THE ROYAL COUNCIL (ORGANIZING COMMITTEE)             */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1360px]">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -646,7 +464,7 @@ export function HomePage() {
           {coordinators.length > 0 ? (
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {coordinators.map((member) => (
-                <div key={member.id} className="bg-dark-marble border-engraved p-6 text-center hover:border-gold/65 transition-colors">
+                <div key={member.id} className="bg-dark-marble border-engraved p-6 text-center">
                   {member.photo_url ? (
                     <img
                       src={member.photo_url}
@@ -686,7 +504,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 09 — HALL OF CHAMPIONS                                    */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] text-center">
           <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
             Hall of Champions
@@ -696,7 +514,7 @@ export function HomePage() {
           {results.length > 0 ? (
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
               {results.slice(0, 6).map((res) => (
-                <div key={res.id} className="bg-dark-marble border-engraved p-6 hover:border-gold/65 transition-colors">
+                <div key={res.id} className="bg-dark-marble border-engraved p-6">
                   <p className="font-heading text-[10px] tracking-[0.2em] text-gold uppercase">
                     {res.event_title} · {res.position.replace(/_/g, ' ')}
                   </p>
@@ -725,7 +543,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 10 — FREQUENTLY ASKED QUESTIONS                           */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[960px]">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -738,7 +556,7 @@ export function HomePage() {
             {faqs.map((faq) => {
               const isOpen = openFaq === faq.id;
               return (
-                <div key={faq.id} className="border border-antique-gold/30 bg-[#0E0808] transition-colors hover:border-gold/55">
+                <div key={faq.id} className="border border-antique-gold/30 bg-[#0E0808]">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : faq.id)}
@@ -749,7 +567,7 @@ export function HomePage() {
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-gold shrink-0 transition-transform duration-300 ${
+                      className={`h-4 w-4 text-gold shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -769,7 +587,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 11 — VENUE AND CONTACT                                    */}
       {/* ================================================================= */}
-      <section className="reveal-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
+      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <div className="bg-dark-marble border-engraved p-8 sm:p-10 flex flex-col justify-between space-y-6">
             <div>
@@ -842,32 +660,29 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 12 — FINAL CALL TO ACTION                                 */}
       {/* ================================================================= */}
-      <section className="reveal-section relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-void border-t border-antique-gold/35 overflow-hidden text-center">
-        <CrimsonEmbers density={26} />
+      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-void border-t border-antique-gold/35 overflow-hidden text-center">
         <div
           aria-hidden="true"
-          className="animate-crimson-drift pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[440px] w-[620px] rounded-full blur-[115px] bg-crimson/45"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[580px] rounded-full blur-[110px] bg-crimson/40"
         />
         <Crown
           aria-hidden="true"
-          className="animate-crown-pulse pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 text-gold/[0.07] stroke-[1]"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 text-gold/[0.06] stroke-[1]"
         />
         <div className="relative z-10 mx-auto max-w-3xl">
-          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.08em] text-gold-shimmer">
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.08em] text-gold-metallic">
             THE THRONE AWAITS.
           </h2>
           <p className="mt-5 font-editorial italic text-xl sm:text-2xl text-ivory">
             The stage is set. The challenge awaits. Are you ready to rise?
           </p>
           <div className="mt-9">
-            <MagneticWrap>
-              <Link
-                to="/register"
-                className="animate-gold-sweep inline-flex items-center justify-center bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_0_32px_rgba(212,175,55,0.3)]"
-              >
-                Register for AVIAN 2027
-              </Link>
-            </MagneticWrap>
+            <Link
+              to="/register"
+              className="inline-flex items-center justify-center bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
+            >
+              Register for AVIAN 2027
+            </Link>
           </div>
         </div>
       </section>
