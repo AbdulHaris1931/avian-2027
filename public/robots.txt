@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /participant/
+Disallow: /registration/success
+
+Sitemap: https://avian2027.avasc.edu.in/sitemap.xml
