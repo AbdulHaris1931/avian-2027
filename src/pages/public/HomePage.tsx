@@ -20,6 +20,7 @@ import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { CornerFiligree, OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
 import { EventPosterCard } from '@/components/events/EventPosterCard';
+import { Reveal } from '@/components/ui/Reveal';
 
 interface CountdownParts {
   days: string;
@@ -76,10 +77,10 @@ export function HomePage() {
       {/* SECTION 01 — THE KINGDOM / HERO                                   */}
       {/* ================================================================= */}
       <section className="relative min-h-[calc(100dvh-118px)] lg:min-h-[calc(100dvh-150px)] flex items-center justify-center overflow-hidden bg-void px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
-        {/* Clean Static Crimson Atmospheric Backlight */}
+        {/* Breathing Crimson Atmospheric Backlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[480px] w-[480px] sm:h-[680px] sm:w-[680px] rounded-full blur-[105px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[480px] w-[480px] sm:h-[680px] sm:w-[680px] rounded-full blur-[105px] animate-crimson-aura"
           style={{
             background:
               'radial-gradient(circle, rgba(146,11,11,0.44) 0%, rgba(56,6,6,0.3) 46%, rgba(0,0,0,0) 74%)',
@@ -123,7 +124,7 @@ export function HomePage() {
               <Calendar className="h-3.5 w-3.5 text-gold" />
               Feb 03, 2027 (Wed) · 09:00 AM
             </span>
-            <span className="inline-flex items-center gap-1.5 border border-gold/45 bg-burgundy/60 px-3 py-1.5 text-champagne font-semibold">
+            <span className="btn-gold-shimmer inline-flex items-center gap-1.5 border border-gold/45 bg-burgundy/60 px-3 py-1.5 text-champagne font-semibold">
               <Trophy className="h-3.5 w-3.5 text-gold" />
               Cash Prize ₹10,000
             </span>
@@ -138,7 +139,7 @@ export function HomePage() {
               href={config.registration_form_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all whitespace-nowrap w-full sm:w-auto"
+              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all whitespace-nowrap w-full sm:w-auto"
             >
               Claim Your Throne — Register Now
               <ExternalLink className="h-3.5 w-3.5" />
@@ -167,22 +168,26 @@ export function HomePage() {
             <>
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                 {[
-                  { label: 'Days', value: countdown.days },
-                  { label: 'Hours', value: countdown.hours },
-                  { label: 'Minutes', value: countdown.minutes },
-                  { label: 'Seconds', value: countdown.seconds },
-                ].map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="bg-obsidian border-engraved py-6 px-4 flex flex-col items-center"
-                  >
-                    <span className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold-metallic tabular-nums">
-                      {unit.value}
-                    </span>
-                    <span className="mt-2 font-heading text-[11px] tracking-[0.26em] text-ivory-muted uppercase">
-                      {unit.label}
-                    </span>
-                  </div>
+                  { label: 'Days', value: countdown.days, tick: false },
+                  { label: 'Hours', value: countdown.hours, tick: false },
+                  { label: 'Minutes', value: countdown.minutes, tick: false },
+                  { label: 'Seconds', value: countdown.seconds, tick: true },
+                ].map((unit, idx) => (
+                  <Reveal key={unit.label} delay={idx * 70}>
+                    <div className="bg-obsidian border-engraved py-6 px-4 flex flex-col items-center">
+                      <span
+                        key={unit.tick ? unit.value : unit.label}
+                        className={`font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold-metallic tabular-nums ${
+                          unit.tick ? 'animate-countdown-tick' : ''
+                        }`}
+                      >
+                        {unit.value}
+                      </span>
+                      <span className="mt-2 font-heading text-[11px] tracking-[0.26em] text-ivory-muted uppercase">
+                        {unit.label}
+                      </span>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-ivory-muted">
@@ -226,7 +231,7 @@ export function HomePage() {
       {/* ================================================================= */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian">
         <div className="mx-auto max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal className="lg:col-span-5 space-y-6">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.08em] text-champagne leading-tight">
               The Legacy of <span className="text-gold-metallic">AVIAN</span>
             </h2>
@@ -249,9 +254,9 @@ export function HomePage() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 relative bg-dark-marble border-engraved p-8 sm:p-10 space-y-6">
+          <Reveal delay={100} className="lg:col-span-7 relative bg-dark-marble border-engraved p-8 sm:p-10 space-y-6">
             <CornerFiligree />
             <p className="text-base sm:text-lg text-ivory leading-relaxed">
               AVIAN 2K27 is the flagship National Level Management Meet hosted by the Department of Business Administration at Annai Vailankanni Arts and Science College, Thanjavur on Wednesday, February 3, 2027. Designed to challenge emerging business leaders across institutions, AVIAN brings together strategy, leadership, creativity, and stage presence.
@@ -273,7 +278,7 @@ export function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -285,18 +290,20 @@ export function HomePage() {
         className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25"
       >
         <div className="mx-auto max-w-[1360px]">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.08em] text-champagne">
               The Battleground
             </h2>
             <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
               Nine official National Level Management Meet competitions — from Best Manager and Business Quiz to IPL Auction, Corporate Walk, Ad Zap, Mime, Dance, Reels, and Business Plan.
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {events.map((evt) => (
-              <EventPosterCard key={evt.id} event={evt} />
+            {events.map((evt, idx) => (
+              <Reveal key={evt.id} delay={(idx % 3) * 80} className="h-full">
+                <EventPosterCard event={evt} />
+              </Reveal>
             ))}
           </div>
 
@@ -330,21 +337,20 @@ export function HomePage() {
             {config.prizes_list.map((prize, idx) => {
               const Icon = idx === 0 ? Trophy : idx === 1 ? Crown : Award;
               return (
-                <div
-                  key={prize.title}
-                  className="bg-obsidian/95 border-engraved p-8 text-center flex flex-col items-center"
-                >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-linear-to-b from-burgundy to-obsidian text-gold">
-                    <Icon className="h-7 w-7 stroke-[1.5]" />
+                <Reveal key={prize.title} delay={idx * 90} className="h-full">
+                  <div className="h-full bg-obsidian/95 border-engraved p-8 text-center flex flex-col items-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-linear-to-b from-burgundy to-obsidian text-gold">
+                      <Icon className="h-7 w-7 stroke-[1.5]" />
+                    </div>
+                    <p className="mt-5 font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
+                      {prize.subtitle}
+                    </p>
+                    <h3 className="mt-2 font-heading text-xl font-bold text-champagne">
+                      {prize.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-ivory-muted leading-relaxed">{prize.detail}</p>
                   </div>
-                  <p className="mt-5 font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
-                    {prize.subtitle}
-                  </p>
-                  <h3 className="mt-2 font-heading text-xl font-bold text-champagne">
-                    {prize.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-ivory-muted leading-relaxed">{prize.detail}</p>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -368,27 +374,29 @@ export function HomePage() {
 
           <div className="relative border-l border-antique-gold/45 ml-4 sm:ml-6 space-y-8 pl-8 sm:pl-10">
             {schedules.map((item, idx) => (
-              <div key={item.id} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[41px] sm:-left-[49px] top-1.5 flex h-4 w-4 items-center justify-center rotate-45 border border-gold bg-crimson"
-                />
-                <div className="bg-dark-marble border-engraved p-5 sm:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-heading text-xs tracking-[0.2em] text-gold uppercase">
-                      Phase 0{idx + 1} · {item.start_time}
-                      {item.end_time ? ` — ${item.end_time}` : ''}
-                    </span>
-                    <span className="text-xs text-ivory-muted">
-                      {item.venue_hall || 'Venue TBA'}
-                    </span>
+              <Reveal key={item.id} delay={idx * 65}>
+                <div className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[41px] sm:-left-[49px] top-1.5 flex h-4 w-4 items-center justify-center rotate-45 border border-gold bg-crimson"
+                  />
+                  <div className="bg-dark-marble border-engraved p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-heading text-xs tracking-[0.2em] text-gold uppercase">
+                        Phase 0{idx + 1} · {item.start_time}
+                        {item.end_time ? ` — ${item.end_time}` : ''}
+                      </span>
+                      <span className="text-xs text-ivory-muted">
+                        {item.venue_hall || 'Venue TBA'}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-heading text-lg font-semibold text-champagne">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-ivory-muted leading-relaxed">{item.description}</p>
                   </div>
-                  <h3 className="mt-2 font-heading text-lg font-semibold text-champagne">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-ivory-muted leading-relaxed">{item.description}</p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -723,13 +731,13 @@ export function HomePage() {
       <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-void border-t border-antique-gold/35 overflow-hidden text-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[580px] rounded-full blur-[110px] bg-crimson/40"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[580px] rounded-full blur-[110px] bg-crimson/40 animate-crimson-aura"
         />
         <Crown
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 text-gold/[0.06] stroke-[1]"
         />
-        <div className="relative z-10 mx-auto max-w-3xl">
+        <Reveal className="relative z-10 mx-auto max-w-3xl">
           <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.08em] text-gold-metallic">
             THE THRONE AWAITS.
           </h2>
@@ -741,13 +749,13 @@ export function HomePage() {
               href={config.registration_form_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
+              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
             >
               Register for AVIAN 2K27
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

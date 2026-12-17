@@ -45,7 +45,7 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
       : `Team (${event.min_team_size}–${event.max_team_size})`;
 
   return (
-    <article className="group relative flex flex-col justify-between bg-dark-marble border-engraved rounded-xs overflow-hidden transition-colors duration-200 hover:border-gold/75">
+    <article className="event-poster-card group relative flex h-full flex-col justify-between bg-dark-marble border-engraved rounded-xs overflow-hidden hover:border-gold/80">
       {/* Top Crimson-Gold Poster Header */}
       <div className="relative px-6 pt-6 pb-5 border-b border-antique-gold/25 bg-linear-to-b from-burgundy/55 via-surface/80 to-transparent">
         <div className="flex items-start justify-between gap-3">
@@ -77,7 +77,7 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
               <img
                 src={event.artwork_url}
                 alt={`${event.title} — ${event.subtitle}`}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 loading="lazy"
                 decoding="async"
               />

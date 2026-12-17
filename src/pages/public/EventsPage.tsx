@@ -3,6 +3,7 @@ import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { EventPosterCard } from '@/components/events/EventPosterCard';
 import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
+import { Reveal } from '@/components/ui/Reveal';
 
 export function EventsPage() {
   const { events } = useSite();
@@ -77,8 +78,10 @@ export function EventsPage() {
         {/* Grid */}
         {filtered.length > 0 ? (
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((evt) => (
-              <EventPosterCard key={evt.id} event={evt} />
+            {filtered.map((evt, idx) => (
+              <Reveal key={evt.id} delay={(idx % 3) * 75} className="h-full">
+                <EventPosterCard event={evt} />
+              </Reveal>
             ))}
           </div>
         ) : (
