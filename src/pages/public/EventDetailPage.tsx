@@ -53,6 +53,17 @@ export function EventDetailPage() {
             {event.title}
           </h1>
           <p className="mt-1 font-editorial italic text-2xl text-gold">{event.subtitle}</p>
+
+          {event.artwork_url && (
+            <div className="mt-6 overflow-hidden border border-antique-gold/45 bg-obsidian aspect-video max-h-[380px] w-full">
+              <img
+                src={event.artwork_url}
+                alt={`${event.title} — ${event.subtitle}`}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+
           <p className="mt-5 max-w-3xl text-base text-ivory/90 leading-relaxed">
             {event.full_description}
           </p>

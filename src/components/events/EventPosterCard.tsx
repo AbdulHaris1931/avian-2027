@@ -71,14 +71,21 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
         </div>
 
         {/* Artwork or Engraved Emblem Stage */}
-        <div className="mt-5 mb-4 flex items-center justify-center">
+        <div className="mt-4 mb-4">
           {event.artwork_url ? (
-            <img
-              src={event.artwork_url}
-              alt={`${event.title} — ${event.subtitle}`}
-              className="h-36 w-full object-cover border border-antique-gold/30"
-              loading="lazy"
-            />
+            <div className="relative aspect-video w-full overflow-hidden border border-antique-gold/40 bg-obsidian">
+              <img
+                src={event.artwork_url}
+                alt={`${event.title} — ${event.subtitle}`}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-obsidian/70 via-transparent to-transparent"
+              />
+            </div>
           ) : (
             <div className="relative flex h-28 w-full items-center justify-center border border-antique-gold/25 bg-obsidian/75 overflow-hidden">
               <div
