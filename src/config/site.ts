@@ -5,7 +5,7 @@ import type { SiteConfig } from '@/types/avian';
  * Every "Register Now" / "Claim Your Throne" button on the site uses this URL.
  */
 export const GOOGLE_FORM_REGISTRATION_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLScz1OZ6c8iUvtMU_z2R2m1OYX817dVBCkQLKHYRxbpgclHrKg/viewform?usp=preview';
+  'https://forms.gle/13xC8vRv96nNDjkF8';
 
 export const BRAND_ASSETS = {
   avianCrest: '/assets/avian-crest.png',
