@@ -106,6 +106,10 @@ export function HomePage() {
             <img
               src={BRAND_ASSETS.avianCrest}
               alt="AVIAN 2K27 — Official Crest"
+              width={340}
+              height={340}
+              fetchPriority="high"
+              decoding="async"
               className="relative h-56 w-56 sm:h-72 sm:w-72 md:h-80 md:w-80 lg:h-[340px] lg:w-[340px] object-contain drop-shadow-[0_18px_45px_rgba(0,0,0,0.92)] select-none"
             />
           </div>

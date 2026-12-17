@@ -22,7 +22,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'An intense leadership gauntlet testing strategic judgment, crisis composure, negotiation, and executive presence.',
     full_description:
       'MINDX challenges individual contenders through progressive management rounds covering aptitude, boardroom crisis handling, and stress interviews to crown the ultimate leader of AVIAN 2K27.',
-    artwork_url: '/assets/events/mindx.jpg',
+    artwork_url: '/assets/events/mindx.webp',
     accent_motif: 'crown',
     participation_type: 'individual',
     min_team_size: 1,
@@ -66,7 +66,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Rapid-fire test of corporate legacies, global markets, brand trivia, economic affairs, and business acumen.',
     full_description:
       'BIZIQ pits sharp minds against each other across written preliminaries, audio-visual brand connects, and buzzer championship rounds.',
-    artwork_url: '/assets/events/biziq.jpg',
+    artwork_url: '/assets/events/biziq.webp',
     accent_motif: 'shield',
     participation_type: 'team',
     min_team_size: 2,
@@ -109,7 +109,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Command the runway with poised corporate elegance, cohesive team styling, and confident stage presence.',
     full_description:
       'ELITE celebrates executive grooming, professionalism, choreography, and brand-inspired corporate fashion on the main stage.',
-    artwork_url: '/assets/events/elite.jpg',
+    artwork_url: '/assets/events/elite.webp',
     accent_motif: 'sparkles',
     participation_type: 'team',
     min_team_size: 4,
@@ -149,7 +149,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Convey powerful social or corporate messages purely through expression, movement, and silent storytelling.',
     full_description:
       'GESTO challenges teams to captivate the auditorium without spoken dialogue — blending discipline, timing, facial expression, and narrative clarity.',
-    artwork_url: '/assets/events/gesto.jpg',
+    artwork_url: '/assets/events/gesto.webp',
     accent_motif: 'scale',
     participation_type: 'team',
     min_team_size: 4,
@@ -189,7 +189,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Transform unconventional product briefs into unforgettable live commercials with sharp wit and persuasion.',
     full_description:
       'ADVA tests spontaneous marketing creativity, tagline recall, and persuasive stage energy under rapid preparation clocks.',
-    artwork_url: '/assets/events/adva.jpg',
+    artwork_url: '/assets/events/adva.webp',
     accent_motif: 'flame',
     participation_type: 'team',
     min_team_size: 3,
@@ -232,7 +232,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Outsmart rival franchises with sharp budget allocation, player valuation, and nerve-wracking live bidding.',
     full_description:
       'BIDEX brings the thrill of strategic capital allocation to the auction floor — build the strongest balanced franchise within a fixed purse.',
-    artwork_url: '/assets/events/bidex.jpg',
+    artwork_url: '/assets/events/bidex.webp',
     accent_motif: 'coins',
     participation_type: 'team',
     min_team_size: 2,
@@ -274,7 +274,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Ignite the auditorium with electrifying choreography, rhythm, synchronization, and unstoppable stage energy.',
     full_description:
       'SPARK brings together high-impact dance crews competing on choreography, musicality, formations, and audience command.',
-    artwork_url: '/assets/events/spark.jpg',
+    artwork_url: '/assets/events/spark.webp',
     accent_motif: 'flame',
     participation_type: 'team',
     min_team_size: 4,
@@ -314,7 +314,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Shoot, edit, and deliver a compelling short-form visual story capturing the pulse and spirit of AVIAN 2K27.',
     full_description:
       'CREOVA rewards sharp visual direction, clean editing, storytelling punch, and original on-campus cinematography.',
-    artwork_url: '/assets/events/creova.jpg',
+    artwork_url: '/assets/events/creova.webp',
     accent_motif: 'aperture',
     participation_type: 'individual',
     min_team_size: 1,
@@ -357,7 +357,7 @@ export const DEMO_EVENTS: CompetitionEvent[] = [
       'Forge a scalable venture blueprint backed by strategy, market validation, and sharp financial forecasts.',
     full_description:
       'VENTIQ invites aspiring entrepreneurs to pitch original startup models and defend unit economics, go-to-market strategy, and scalability before the judging panel.',
-    artwork_url: '/assets/events/ventiq.jpg',
+    artwork_url: '/assets/events/ventiq.webp',
     accent_motif: 'compass',
     participation_type: 'team',
     min_team_size: 1,

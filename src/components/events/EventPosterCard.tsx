@@ -77,6 +77,8 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
               <img
                 src={event.artwork_url}
                 alt={`${event.title} — ${event.subtitle}`}
+                width={800}
+                height={450}
                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                 loading="lazy"
                 decoding="async"

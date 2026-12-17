@@ -8,8 +8,8 @@ export const GOOGLE_FORM_REGISTRATION_URL =
   'https://forms.gle/13xC8vRv96nNDjkF8';
 
 export const BRAND_ASSETS = {
-  avianCrest: '/assets/avian-crest.png',
-  collegeLogo: '/assets/college-logo.png',
+  avianCrest: '/assets/avian-crest.webp',
+  collegeLogo: '/assets/college-logo.webp',
 } as const;
 
 export const OFFICIAL_SOCIALS = {
