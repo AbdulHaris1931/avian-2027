@@ -1,12 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Users, User, MapPin, Clock, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, Users, User, MapPin, Clock, CheckCircle2, ShieldAlert, ExternalLink } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
 
 export function EventDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { events, coordinators } = useSite();
+  const { config, events, coordinators } = useSite();
   const event = events.find((e) => e.slug === slug);
 
   useDocumentMeta({
@@ -96,12 +96,15 @@ export function EventDetailPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              to={`/register?event=${encodeURIComponent(event.slug)}`}
-              className="inline-flex items-center justify-center bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase hover:brightness-110 transition-all"
+            <a
+              href={config.registration_form_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase hover:brightness-110 transition-all"
             >
               Register for {event.title}
-            </Link>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
             <Link
               to="/rules"
               className="inline-flex items-center justify-center border border-antique-gold/60 px-6 py-3.5 font-heading text-xs tracking-[0.18em] text-champagne uppercase hover:border-gold"

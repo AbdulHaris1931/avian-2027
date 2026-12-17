@@ -1,4 +1,5 @@
 import { MapPin, ExternalLink, Mail, Phone } from 'lucide-react';
+import { OFFICIAL_SOCIALS } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
@@ -55,28 +56,46 @@ export function ContactPage() {
               Department Helpdesk
             </h2>
             <p className="text-sm text-ivory-muted">
-              Department of Management Studies, Annai Vailankanni Arts and Science College.
+              Department of Business Administration, Annai Vailankanni Arts and Science College.
             </p>
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3 text-ivory">
                 <Mail className="h-4 w-4 text-gold" />
-                <span>{config.contact_email || 'Official email will be updated in Admin Settings'}</span>
+                <a href={`mailto:${OFFICIAL_SOCIALS.email}`} className="hover:text-gold">
+                  {OFFICIAL_SOCIALS.email}
+                </a>
               </div>
               <div className="flex items-center gap-3 text-ivory">
                 <Phone className="h-4 w-4 text-gold" />
-                <span>{config.contact_phone || 'Official helpline will be updated in Admin Settings'}</span>
+                <span>{config.contact_phone}</span>
               </div>
+            </div>
+            <div className="pt-3 border-t border-antique-gold/20 text-xs text-ivory-muted space-y-1">
+              <p>Instagram / X / Facebook: <strong className="text-champagne">{OFFICIAL_SOCIALS.instagram}</strong></p>
+              <p>YouTube: <strong className="text-champagne">{OFFICIAL_SOCIALS.youtube}</strong></p>
             </div>
             {coordinators.length > 0 && (
               <div className="pt-4 border-t border-antique-gold/25 space-y-2">
                 <p className="font-heading text-xs tracking-[0.16em] text-gold uppercase">
-                  Coordinators
+                  Co-ordinators
                 </p>
-                {coordinators.map((c) => (
-                  <p key={c.id} className="text-xs text-ivory">
-                    {c.full_name} ({c.designation}){c.phone ? ` · ${c.phone}` : ''}
-                  </p>
-                ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {coordinators.map((c) => (
+                    <p key={c.id} className="text-xs text-ivory">
+                      <span className="text-champagne font-medium">{c.full_name}</span>
+                      {c.phone ? (
+                        <>
+                          {' · '}
+                          <a href={`tel:${c.phone}`} className="text-gold hover:underline">
+                            {c.phone}
+                          </a>
+                        </>
+                      ) : (
+                        <span className="text-ivory-muted"> ({c.designation})</span>
+                      )}
+                    </p>
+                  ))}
+                </div>
               </div>
             )}
           </section>

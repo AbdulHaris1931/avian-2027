@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { Download } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import { GENERAL_RULES_SECTIONS } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -55,12 +54,15 @@ export function RulesPage() {
               <Download className="h-4 w-4" /> Download Official Brochure
             </a>
           )}
-          <Link
-            to="/register"
-            className="inline-flex items-center justify-center bg-gold-metallic px-7 py-3 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase"
+          <a
+            href={config.registration_form_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase"
           >
             Proceed to Registration
-          </Link>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </div>

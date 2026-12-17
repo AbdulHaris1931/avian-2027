@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, UserCheck } from 'lucide-react';
+import { Menu, X, ExternalLink } from 'lucide-react';
 import { BRAND_ASSETS, PUBLIC_NAV_LINKS } from '@/config/site';
+import { useSite } from '@/context/SiteContext';
 
 export function PublicNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { config } = useSite();
 
   return (
     <header className="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur-md border-b border-antique-gold/35 no-print">
@@ -35,9 +37,7 @@ export function PublicNavbar() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 `whitespace-nowrap font-heading text-xs tracking-[0.18em] uppercase transition-colors ${
-                  isActive
-                    ? 'text-gold'
-                    : 'text-ivory/85 hover:text-champagne'
+                  isActive ? 'text-gold' : 'text-ivory/85 hover:text-champagne'
                 }`
               }
             >
@@ -46,35 +46,33 @@ export function PublicNavbar() {
           ))}
         </nav>
 
-        {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
-          <Link
-            to="/participant/login"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-xs font-ui font-medium text-ivory-muted hover:text-champagne transition-colors"
-          >
-            <UserCheck className="h-3.5 w-3.5 text-gold" />
-            Portal
-          </Link>
-          <Link
-            to="/register"
-            className="animate-gold-sweep whitespace-nowrap bg-gold-metallic px-5 py-2.5 font-heading text-xs font-bold tracking-[0.16em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
+        {/* Desktop Google Form Register CTA */}
+        <div className="hidden lg:flex items-center shrink-0">
+          <a
+            href={config.registration_form_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap bg-gold-metallic px-5 py-2.5 font-heading text-xs font-bold tracking-[0.16em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
           >
             Register Now
-          </Link>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
 
         {/* Mobile Persistent CTA + Hamburger */}
         <div className="flex lg:hidden items-center gap-2.5">
-          <Link
-            to="/register"
+          <a
+            href={config.registration_form_url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="whitespace-nowrap bg-gold-metallic px-3.5 py-2 font-heading text-[11px] font-bold tracking-[0.14em] text-obsidian uppercase rounded-xs"
           >
             Register
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-antique-gold/40 text-champagne rounded-xs"
+            className="inline-flex h-10 w-10 items-center justify-center border border-antique-gold/40 text-champagne rounded-xs cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -106,27 +104,13 @@ export function PublicNavbar() {
               {item.label}
             </NavLink>
           ))}
-          <div className="pt-3 mt-3 border-t border-antique-gold/20 flex flex-col gap-2">
+          <div className="pt-3 mt-3 border-t border-antique-gold/20">
             <Link
               to="/results"
               onClick={() => setMobileOpen(false)}
-              className="px-3 py-2 text-xs font-heading tracking-[0.16em] uppercase text-ivory-muted hover:text-champagne"
+              className="block px-3 py-2 text-xs font-heading tracking-[0.16em] uppercase text-ivory-muted hover:text-champagne"
             >
               Hall of Champions
-            </Link>
-            <Link
-              to="/participant/login"
-              onClick={() => setMobileOpen(false)}
-              className="px-3 py-2 text-xs font-heading tracking-[0.16em] uppercase text-gold"
-            >
-              Participant Portal
-            </Link>
-            <Link
-              to="/admin/login"
-              onClick={() => setMobileOpen(false)}
-              className="px-3 py-2 text-xs font-ui text-ivory-muted/75"
-            >
-              Admin & Staff Login
             </Link>
           </div>
         </nav>

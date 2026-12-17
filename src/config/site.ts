@@ -1,49 +1,60 @@
 import type { SiteConfig } from '@/types/avian';
 
+/**
+ * Paste your official AVIAN 2K27 Google Form registration link below.
+ * Every "Register Now" / "Claim Your Throne" button on the site uses this URL.
+ */
+export const GOOGLE_FORM_REGISTRATION_URL =
+  'https://forms.gle/REPLACE_WITH_YOUR_AVIAN_2027_GOOGLE_FORM';
+
 export const BRAND_ASSETS = {
   avianCrest: '/assets/avian-crest.png',
   collegeLogo: '/assets/college-logo.png',
 } as const;
 
+export const OFFICIAL_SOCIALS = {
+  instagram: '@avasctnj',
+  youtube: '@AVASC Official Tnj',
+  twitter: '@avasctnj',
+  facebook: '@avasctnj',
+  email: 'avian2k27@gmail.com',
+} as const;
+
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
-  event_name: 'AVIAN 2027',
-  theme: 'The Crimson Serpent Kingdom',
-  primary_tagline: 'Born to Lead. Destined to Rule.',
-  secondary_tagline: 'Strategize. Compete. Conquer.',
-  event_date: null, // Intentionally null until confirmed in Admin Settings
-  registration_deadline: null,
+  event_name: 'AVIAN 2K27',
+  theme: 'National Level Management Meet',
+  primary_tagline: 'Master the Game, Not the Noise',
+  secondary_tagline: 'Focus, Discipline & Succeed',
+  event_date: '2027-02-03T09:00:00+05:30',
+  registration_deadline: '2027-02-03T09:00:00+05:30',
+  registration_form_url: GOOGLE_FORM_REGISTRATION_URL,
   venue_name: 'Annai Vailankanni Arts and Science College',
   venue_address: 'Bishop Sundaram Campus, Pudukkottai Road, Thanjavur — 613007',
   registration_open: true,
-  payment_mode: 'free',
-  max_events_per_participant: 3,
   brochure_url: null,
-  intro_video_url: null,
-  contact_email: null,
-  contact_phone: null,
+  contact_email: 'avian2k27@gmail.com',
+  contact_phone: '7339589681 / 9952855525',
   map_url: 'https://maps.google.com/?q=Annai+Vailankanni+Arts+and+Science+College+Thanjavur+613007',
-  prizes_confirmed: false,
+  prizes_confirmed: true,
   prizes_summary:
-    'Official championship trophies, overall rolling shield, merit honors, and verified certificates will be published here once confirmed by the organizing committee.',
+    'Compete for a grand Cash Prize pool of ₹10,000, championship trophies, merit awards, and official certificates. Registration Fee: ₹150 per student (Spot Registration available on February 3, 2027).',
   prizes_list: [
     {
-      title: 'The Crimson Sovereign Shield',
-      subtitle: 'Overall Championship Trophy',
-      detail: 'Awarded to the institution demonstrating supreme strategic dominance across all arenas.',
+      title: '₹10,000 Cash Prize',
+      subtitle: 'Grand Cash Prize Pool',
+      detail: 'Exciting cash rewards for top performers across the 9 National Level Management Meet arenas.',
     },
     {
-      title: 'Crown of Distinction',
-      subtitle: 'Competition Winners & Runners-Up',
-      detail: 'Engraved ceremonial trophies and official merit honors for top performers in every event.',
+      title: 'Championship Trophies',
+      subtitle: 'Overall & Event Honors',
+      detail: 'Prestigious trophies and medals awarded to winners and runners-up at the Valedictory Ceremony.',
     },
     {
-      title: 'Royal Seal of Participation',
-      subtitle: 'Verified Digital & Printed Certificates',
-      detail: 'Every checked-in competitor receives a uniquely coded, verifiable AVIAN 2027 certificate.',
+      title: 'Official Certificates',
+      subtitle: 'National Level Recognition',
+      detail: 'Every registered and participating delegate receives an official AVIAN 2K27 certificate.',
     },
   ],
-  upi_id: null,
-  bank_details: null,
 };
 
 export const PUBLIC_NAV_LINKS = [
@@ -61,24 +72,24 @@ export const GENERAL_RULES_SECTIONS = [
     title: 'Eligibility & Institutional Verification',
     items: [
       'Open to bonafide undergraduate and postgraduate students from recognized colleges and universities.',
-      'Every participant must present a valid physical College ID Card at the check-in desk.',
+      'Every participant must present a valid physical College ID Card at the registration desk.',
       'Cross-college teams are not permitted unless explicitly authorized in a competition rulebook.',
     ],
   },
   {
     id: 'registration',
-    title: 'Registration & Digital Event Pass',
+    title: 'Registration Fee & Spot Registration',
     items: [
-      'All participants must register online through the official AVIAN 2027 platform prior to the deadline.',
-      'Each confirmed registration generates a unique Registration ID (e.g., AV27-000001) and a QR-verified Digital Event Pass.',
-      'Participants may enroll in multiple competitions provided there are no schedule slot overlaps.',
+      'Registration Fee is ₹150 per student.',
+      'Participants can register online through the official AVIAN 2K27 Google Form or via Spot Registration on February 3, 2027 at 09:00 AM.',
+      'Ensure participant names, college details, and event selections are entered accurately for certificates.',
     ],
   },
   {
     id: 'conduct',
     title: 'Code of Conduct & Dress Code',
     items: [
-      'Formal business attire is strongly encouraged across management events and mandatory for The Crown and Talent Titan.',
+      'Formal business attire is strongly encouraged across management events and mandatory for MINDX and ELITE.',
       'Plagiarism, unfair means, or disruptive behavior will result in immediate disqualification.',
       'The verdict of the judging panel and organizing committee is final and binding across all rounds.',
     ],
@@ -87,8 +98,8 @@ export const GENERAL_RULES_SECTIONS = [
     id: 'reporting',
     title: 'Reporting, Attendance & Certificates',
     items: [
-      'Delegates must complete QR check-in at least 30 minutes before the inaugural ceremony.',
-      'Digital and physical certificates are issued only to verified, checked-in participants.',
+      'Delegates must report at the campus reception desk by 09:00 AM on Wednesday, February 3, 2027.',
+      'Certificates are issued to verified participants who attend and compete in their registered events.',
       'Organizers reserve the right to revise schedules or round formats in the interest of fair competition.',
     ],
   },

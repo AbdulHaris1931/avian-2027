@@ -12,6 +12,7 @@ import {
   User,
   ArrowUpRight,
 } from 'lucide-react';
+import { useSite } from '@/context/SiteContext';
 import type { CompetitionEvent } from '@/types/avian';
 
 const MOTIF_ICONS = {
@@ -30,6 +31,7 @@ interface EventPosterCardProps {
 }
 
 export function EventPosterCard({ event }: EventPosterCardProps) {
+  const { config } = useSite();
   const Icon = MOTIF_ICONS[event.accent_motif] || Crown;
   const spotsLeft = Math.max(0, event.max_capacity - event.registered_count);
   const isFull = spotsLeft === 0;
@@ -133,12 +135,14 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
           {!isClosed ? (
-            <Link
-              to={`/register?event=${encodeURIComponent(event.slug)}`}
+            <a
+              href={config.registration_form_url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center bg-gold-metallic px-3 py-2.5 font-heading text-[11px] font-bold tracking-[0.16em] text-obsidian uppercase hover:brightness-110 transition-all whitespace-nowrap"
             >
               Register
-            </Link>
+            </a>
           ) : (
             <span className="flex-1 inline-flex items-center justify-center border border-crimson/50 bg-surface-elevated px-3 py-2.5 font-heading text-[11px] tracking-[0.16em] text-ivory-muted uppercase cursor-not-allowed">
               Closed

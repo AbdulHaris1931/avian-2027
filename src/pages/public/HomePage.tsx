@@ -10,9 +10,10 @@ import {
   Crown,
   Download,
   Clock,
-  Users,
+  Phone,
   Calendar,
   ArrowRight,
+  IndianRupee,
 } from 'lucide-react';
 import { BRAND_ASSETS, GENERAL_RULES_SECTIONS } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
@@ -92,8 +93,8 @@ export function HomePage() {
 
         {/* Central Crest Stage */}
         <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center text-center">
-          <p className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-gold uppercase">
-            Department of Management Studies
+          <p className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.26em] text-gold uppercase">
+            National Level Management Meet · Department of Business Administration
           </p>
           <p className="mt-1.5 font-heading text-[11px] sm:text-xs tracking-[0.55em] text-ivory/80 uppercase">
             P R E S E N T S
@@ -103,26 +104,45 @@ export function HomePage() {
           <div className="relative my-5 sm:my-7">
             <img
               src={BRAND_ASSETS.avianCrest}
-              alt="AVIAN 2027 — Official Crimson Serpent and Golden Crown Crest"
+              alt="AVIAN 2K27 — Official Crest"
               className="relative h-56 w-56 sm:h-72 sm:w-72 md:h-80 md:w-80 lg:h-[340px] lg:w-[340px] object-contain drop-shadow-[0_18px_45px_rgba(0,0,0,0.92)] select-none"
             />
           </div>
 
           <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.02em] text-champagne leading-[1.15]">
-            {config.primary_tagline}
+            &ldquo;{config.primary_tagline}&rdquo;
           </h1>
 
-          <p className="mt-3 max-w-xl text-sm sm:text-base text-ivory-muted leading-relaxed">
-            An arena where ambition meets strategy, talent meets opportunity, and leaders rise above the rest.
+          <p className="mt-2 font-heading text-xs sm:text-sm tracking-[0.22em] text-gold uppercase">
+            {config.secondary_tagline}
           </p>
 
+          {/* Confirmed Official Event Highlights */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
+            <span className="inline-flex items-center gap-1.5 border border-gold/45 bg-obsidian/90 px-3 py-1.5 text-champagne">
+              <Calendar className="h-3.5 w-3.5 text-gold" />
+              Feb 03, 2027 (Wed) · 09:00 AM
+            </span>
+            <span className="inline-flex items-center gap-1.5 border border-gold/45 bg-burgundy/60 px-3 py-1.5 text-champagne font-semibold">
+              <Trophy className="h-3.5 w-3.5 text-gold" />
+              Cash Prize ₹10,000
+            </span>
+            <span className="inline-flex items-center gap-1.5 border border-antique-gold/45 bg-obsidian/90 px-3 py-1.5 text-ivory">
+              <IndianRupee className="h-3.5 w-3.5 text-gold" />
+              Fee: ₹150 / Student · Spot Reg Available
+            </span>
+          </div>
+
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-            <Link
-              to="/register"
+            <a
+              href={config.registration_form_url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all whitespace-nowrap w-full sm:w-auto"
             >
               Claim Your Throne — Register Now
-            </Link>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
             <a
               href="#battleground"
               className="inline-flex items-center justify-center gap-2 border border-antique-gold/65 bg-obsidian/85 px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.18em] text-champagne uppercase rounded-xs hover:border-gold hover:bg-burgundy/40 transition-colors whitespace-nowrap w-full sm:w-auto"
@@ -222,7 +242,7 @@ export function HomePage() {
               />
               <div>
                 <p className="font-heading text-xs font-semibold tracking-[0.16em] text-ivory uppercase">
-                  Department of Management Studies
+                  Department of Business Administration
                 </p>
                 <p className="text-xs text-ivory-muted">
                   Annai Vailankanni Arts and Science College, Thanjavur
@@ -234,7 +254,7 @@ export function HomePage() {
           <div className="lg:col-span-7 relative bg-dark-marble border-engraved p-8 sm:p-10 space-y-6">
             <CornerFiligree />
             <p className="text-base sm:text-lg text-ivory leading-relaxed">
-              AVIAN 2027 is the flagship intercollegiate management championship hosted by the Department of Management Studies at Annai Vailankanni Arts and Science College, Thanjavur. Designed as a royal proving ground for emerging business minds, AVIAN brings together ambitious undergraduate and postgraduate contenders from across institutions.
+              AVIAN 2K27 is the flagship National Level Management Meet hosted by the Department of Business Administration at Annai Vailankanni Arts and Science College, Thanjavur on Wednesday, February 3, 2027. Designed to challenge emerging business leaders across institutions, AVIAN brings together strategy, leadership, creativity, and stage presence.
             </p>
             <p className="text-sm sm:text-base text-ivory-muted leading-relaxed">
               Every arena is forged to test real-world executive rigor — from crisis boardrooms and capital-market valuation to brand warfare, venture architecture, and people leadership. Here, theoretical knowledge is tempered into decisive action.
@@ -270,16 +290,11 @@ export function HomePage() {
               The Battleground
             </h2>
             <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
-              Eight distinct arenas of leadership, finance, strategy, marketing, enterprise, and visual mastery. Select your proving ground and claim your throne.
+              Nine official National Level Management Meet competitions — from Best Manager and Business Quiz to IPL Auction, Corporate Walk, Ad Zap, Mime, Dance, Reels, and Business Plan.
             </p>
-            {events.some((e) => e.is_demo) && (
-              <p className="mt-3 inline-block border border-antique-gold/40 bg-surface px-3 py-1 text-xs text-champagne">
-                Note: Competitions marked <span className="text-gold font-semibold">Demo</span> are editable demonstration placeholders configurable from the Admin Dashboard.
-              </p>
-            )}
           </div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((evt) => (
               <EventPosterCard key={evt.id} event={evt} />
             ))}
@@ -461,41 +476,86 @@ export function HomePage() {
             </p>
           </div>
 
-          {coordinators.length > 0 ? (
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {coordinators.map((member) => (
-                <div key={member.id} className="bg-dark-marble border-engraved p-6 text-center">
-                  {member.photo_url ? (
-                    <img
-                      src={member.photo_url}
-                      alt={member.full_name}
-                      className="mx-auto h-24 w-24 rounded-full object-cover border border-gold/50"
-                    />
-                  ) : (
-                    <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-antique-gold/45 bg-surface text-gold">
-                      <Users className="h-7 w-7" />
+          {coordinators.length > 0 && (
+            <div className="mt-12 space-y-10">
+              {/* Program Convener */}
+              <div className="mx-auto max-w-md">
+                <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-3">
+                  Program Convener
+                </p>
+                {coordinators
+                  .filter((c) => c.group_type === 'hod')
+                  .map((member) => (
+                    <div
+                      key={member.id}
+                      className="bg-dark-marble border-engraved-strong p-6 text-center"
+                    >
+                      <h3 className="font-heading text-xl sm:text-2xl font-bold text-champagne tracking-[0.06em]">
+                        {member.full_name}
+                      </h3>
+                      <p className="mt-1 text-xs text-gold uppercase tracking-[0.16em]">
+                        {member.designation}
+                      </p>
+                      {member.department && (
+                        <p className="mt-1 text-xs text-ivory-muted">{member.department}</p>
+                      )}
                     </div>
-                  )}
-                  <p className="mt-4 font-heading text-[10px] tracking-[0.2em] text-gold uppercase">
-                    {member.designation}
-                  </p>
-                  <h3 className="mt-1 font-heading text-lg font-semibold text-champagne">
-                    {member.full_name}
-                  </h3>
-                  {member.department && (
-                    <p className="mt-1 text-xs text-ivory-muted">{member.department}</p>
-                  )}
+                  ))}
+              </div>
+
+              {/* Staff Co-ordinators */}
+              <div>
+                <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-4">
+                  Staff Co-ordinators
+                </p>
+                <div className="mx-auto max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {coordinators
+                    .filter((c) => c.group_type === 'faculty')
+                    .map((member) => (
+                      <div key={member.id} className="bg-dark-marble border-engraved p-5 text-center">
+                        <h3 className="font-heading text-base font-bold text-champagne">
+                          {member.full_name}
+                        </h3>
+                        <p className="mt-1 text-xs text-ivory-muted">{member.designation}</p>
+                        {member.phone && (
+                          <a
+                            href={`tel:${member.phone}`}
+                            className="mt-3 inline-flex items-center gap-1.5 border border-gold/45 bg-obsidian px-3.5 py-1.5 text-xs font-medium text-gold hover:bg-gold hover:text-obsidian transition-colors"
+                          >
+                            <Phone className="h-3.5 w-3.5" /> {member.phone}
+                          </a>
+                        )}
+                      </div>
+                    ))}
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="mx-auto mt-10 max-w-2xl bg-dark-marble border-engraved p-8 text-center">
-              <p className="font-heading text-sm tracking-[0.18em] text-gold uppercase">
-                Organizing Committee Roster
-              </p>
-              <p className="mt-2 text-sm text-ivory-muted leading-relaxed">
-                Official photographs, designations, and coordinator contacts for College Management, Principal, Head of Department, Faculty Coordinators, and Student Coordinators will appear here once published from the Admin Dashboard.
-              </p>
+              </div>
+
+              {/* Student Co-ordinators */}
+              <div>
+                <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-4">
+                  Student Co-ordinators
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                  {coordinators
+                    .filter((c) => c.group_type === 'student')
+                    .map((member) => (
+                      <div key={member.id} className="bg-dark-marble border-engraved p-4 text-center">
+                        <h3 className="font-heading text-xs sm:text-sm font-semibold text-champagne leading-snug">
+                          {member.full_name}
+                        </h3>
+                        {member.phone && (
+                          <a
+                            href={`tel:${member.phone}`}
+                            className="mt-2.5 inline-flex items-center justify-center gap-1 text-[11px] sm:text-xs text-gold hover:text-champagne transition-colors"
+                          >
+                            <Phone className="h-3 w-3 shrink-0" />
+                            <span>{member.phone}</span>
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -633,7 +693,7 @@ export function HomePage() {
                 Official Organizing Desk
               </h3>
               <p className="mt-2 text-sm text-ivory-muted leading-relaxed">
-                Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.
+                Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
               </p>
               <div className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between border-b border-antique-gold/20 pb-2.5">
@@ -677,12 +737,15 @@ export function HomePage() {
             The stage is set. The challenge awaits. Are you ready to rise?
           </p>
           <div className="mt-9">
-            <Link
-              to="/register"
-              className="inline-flex items-center justify-center bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
+            <a
+              href={config.registration_form_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
             >
               Register for AVIAN 2027
-            </Link>
+              <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { BRAND_ASSETS } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -31,8 +31,8 @@ export function AboutPage() {
 
         <section className="bg-dark-marble border-engraved p-8 sm:p-12 space-y-6 text-ivory leading-relaxed">
           <p className="text-base sm:text-lg">
-            <strong>AVIAN 2027</strong> is the flagship intercollegiate management championship hosted by the{' '}
-            <strong className="text-champagne">Department of Management Studies</strong>, Annai Vailankanni Arts and Science College, Thanjavur.
+            <strong>AVIAN 2K27</strong> is the flagship National Level Management Meet hosted by the{' '}
+            <strong className="text-champagne">Department of Business Administration</strong>, Annai Vailankanni Arts and Science College, Thanjavur on <strong>Wednesday, February 3, 2027</strong>.
           </p>
           <p className="text-sm sm:text-base text-ivory-muted">
             Conceived around the emblem of <em>The Crimson Serpent Kingdom</em>, AVIAN represents sharp strategic foresight, executive composure, ethical ambition, and decisive leadership. Rather than testing rote theory, every arena challenges undergraduate and postgraduate students to navigate real corporate dilemmas, financial volatility, brand positioning, people leadership, and entrepreneurial defense.
@@ -54,12 +54,15 @@ export function AboutPage() {
         </section>
 
         <div className="text-center">
-          <Link
-            to="/register"
-            className="inline-flex items-center justify-center bg-gold-metallic px-8 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 transition-all"
+          <a
+            href={config.registration_form_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-8 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 transition-all"
           >
             Claim Your Throne — Register Now
-          </Link>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </div>
