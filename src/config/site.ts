@@ -37,12 +37,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   map_url: 'https://maps.google.com/?q=Annai+Vailankanni+Arts+and+Science+College+Thanjavur+613007',
   prizes_confirmed: true,
   prizes_summary:
-    'Compete for a grand Cash Prize pool of ₹10,000, championship trophies, merit awards, and official certificates. Registration Fee: ₹150 per student (Spot Registration available on February 3, 2027).',
+    'The Overall Champion College takes home the grand ₹10,000 Cash Prize, alongside prestigious championship trophies, event awards, and official certificates. Registration Fee: ₹150 per student (Spot Registration available on February 3, 2027).',
   prizes_list: [
     {
       title: '₹10,000 Cash Prize',
-      subtitle: 'Grand Cash Prize Pool',
-      detail: 'Exciting cash rewards for top performers across the 9 National Level Management Meet arenas.',
+      subtitle: 'Overall Winner (College)',
+      detail: 'Awarded exclusively to the Overall Champion College based on cumulative performance across all 9 AVIAN 2K27 events.',
     },
     {
       title: 'Championship Trophies',

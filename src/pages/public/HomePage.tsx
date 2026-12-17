@@ -126,7 +126,7 @@ export function HomePage() {
             </span>
             <span className="btn-gold-shimmer inline-flex items-center gap-1.5 border border-gold/45 bg-burgundy/60 px-3 py-1.5 text-champagne font-semibold">
               <Trophy className="h-3.5 w-3.5 text-gold" />
-              Cash Prize ₹10,000
+              Overall Winner (College): ₹10,000 Cash Prize
             </span>
             <span className="inline-flex items-center gap-1.5 border border-antique-gold/45 bg-obsidian/90 px-3 py-1.5 text-ivory">
               <IndianRupee className="h-3.5 w-3.5 text-gold" />

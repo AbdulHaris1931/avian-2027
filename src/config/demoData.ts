@@ -449,8 +449,8 @@ export const DEMO_SCHEDULES: ScheduleItem[] = [
   },
   {
     id: 'sch-6',
-    title: 'Prize Distribution (₹10,000 Cash Prize) & Valedictory',
-    description: 'Crowning of champions, cash prize & trophy presentation, and formal closing of AVIAN 2K27.',
+    title: 'Prize Distribution (₹10,000 Overall College Cash Prize) & Valedictory',
+    description: 'Crowning of event winners, presentation of the ₹10,000 Overall Winner (College) cash prize & trophies, and formal closing of AVIAN 2K27.',
     start_time: '04:00 PM',
     end_time: '05:00 PM',
     venue_hall: 'Main Auditorium',
@@ -609,9 +609,9 @@ export const DEMO_FAQS: FaqItem[] = [
   {
     id: 'faq-3',
     category: 'Fees & Prizes',
-    question: 'What is the registration fee and prize pool?',
+    question: 'What is the registration fee and cash prize?',
     answer:
-      'The registration fee is ₹150 per student. Participants compete for a total Cash Prize pool of ₹10,000 along with championship trophies and official certificates.',
+      'The registration fee is ₹150 per student. The ₹10,000 Cash Prize is awarded exclusively to the Overall Winner (College), along with championship trophies and official certificates for event winners and participants.',
     sort_order: 3,
     is_published: true,
   },
