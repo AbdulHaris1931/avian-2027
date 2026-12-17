@@ -7,7 +7,7 @@ export function ResultsPage() {
   const { results } = useSite();
   useDocumentMeta({
     title: 'Hall of Champions — Official Results',
-    description: 'Official published winners and runners-up for AVIAN 2027 competitions.',
+    description: 'Official published winners and runners-up for AVIAN 2K27 competitions.',
   });
 
   return (
@@ -19,7 +19,7 @@ export function ResultsPage() {
           </h1>
           <OrnamentalDivider className="my-5" />
           <p className="text-sm text-ivory-muted">
-            Verified competition winners and runners-up published by the AVIAN 2027 Jury & Organizing Committee.
+            Verified competition winners and runners-up published by the AVIAN 2K27 Jury & Organizing Committee.
           </p>
         </header>
 

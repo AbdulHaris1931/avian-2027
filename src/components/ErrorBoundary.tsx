@@ -16,7 +16,7 @@ export class ErrorBoundary extends React.Component<
   }
 
   componentDidCatch(error: Error) {
-    console.error('AVIAN 2027 UI Error:', error);
+    console.error('AVIAN 2K27 UI Error:', error);
   }
 
   render() {
@@ -25,11 +25,11 @@ export class ErrorBoundary extends React.Component<
         <div className="min-h-screen bg-obsidian text-ivory flex flex-col items-center justify-center px-6 text-center space-y-5">
           <img
             src={BRAND_ASSETS.avianCrest}
-            alt="AVIAN 2027"
+            alt="AVIAN 2K27"
             className="h-20 w-20 object-contain"
           />
           <h1 className="font-heading text-xl font-bold text-champagne uppercase tracking-[0.14em]">
-            AVIAN 2027 — Reload Required
+            AVIAN 2K27 — Reload Required
           </h1>
           <p className="max-w-md text-sm text-ivory-muted">
             Something interrupted this page on your browser. Tap below to reload cleanly.
@@ -39,7 +39,7 @@ export class ErrorBoundary extends React.Component<
             onClick={() => window.location.reload()}
             className="bg-gold-metallic px-6 py-3 font-heading text-xs font-bold tracking-[0.16em] text-obsidian uppercase rounded-xs cursor-pointer"
           >
-            Reload AVIAN 2027
+            Reload AVIAN 2K27
           </button>
         </div>
       );

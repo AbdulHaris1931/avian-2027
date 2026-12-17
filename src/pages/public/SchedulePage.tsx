@@ -6,7 +6,7 @@ export function SchedulePage() {
   const { schedules, config } = useSite();
   useDocumentMeta({
     title: 'Schedule — The Royal Timeline',
-    description: 'Official itinerary, check-in, competition rounds, and valedictory schedule for AVIAN 2027.',
+    description: 'Official itinerary, check-in, competition rounds, and valedictory schedule for AVIAN 2K27.',
   });
 
   return (

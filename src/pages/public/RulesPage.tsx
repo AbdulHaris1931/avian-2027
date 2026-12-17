@@ -8,7 +8,7 @@ export function RulesPage() {
   const { config } = useSite();
   useDocumentMeta({
     title: 'Rules & Guidelines — The Royal Code',
-    description: 'General participation guidelines, eligibility criteria, conduct standards, and reporting rules for AVIAN 2027.',
+    description: 'General participation guidelines, eligibility criteria, conduct standards, and reporting rules for AVIAN 2K27.',
   });
 
   return (
@@ -20,7 +20,7 @@ export function RulesPage() {
           </h1>
           <OrnamentalDivider className="my-5" />
           <p className="text-sm sm:text-base text-ivory-muted">
-            Mandatory rules and institutional standards governing all AVIAN 2027 competitions.
+            Mandatory rules and institutional standards governing all AVIAN 2K27 competitions.
           </p>
         </header>
 

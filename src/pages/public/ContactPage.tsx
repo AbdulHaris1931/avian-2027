@@ -8,7 +8,7 @@ export function ContactPage() {
   const { config, coordinators } = useSite();
   useDocumentMeta({
     title: 'Venue & Contact',
-    description: 'Venue location and official organizing committee contact information for AVIAN 2027 at Annai Vailankanni Arts and Science College, Thanjavur.',
+    description: 'Venue location and official organizing committee contact information for AVIAN 2K27 at Annai Vailankanni Arts and Science College, Thanjavur.',
   });
 
   return (

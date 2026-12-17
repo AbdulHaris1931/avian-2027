@@ -7,8 +7,8 @@ import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
 export function AboutPage() {
   const { config } = useSite();
   useDocumentMeta({
-    title: 'About AVIAN 2027 — The Legacy',
-    description: 'Learn about AVIAN 2027, the intercollegiate management meet organized by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.',
+    title: 'About AVIAN 2K27 — The Legacy',
+    description: 'Learn about AVIAN 2K27, the intercollegiate management meet organized by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.',
   });
 
   return (
@@ -17,11 +17,11 @@ export function AboutPage() {
         <header className="text-center space-y-4">
           <img
             src={BRAND_ASSETS.avianCrest}
-            alt="AVIAN 2027 Official Crest"
+            alt="AVIAN 2K27 Official Crest"
             className="mx-auto h-36 w-36 object-contain"
           />
           <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.06em]">
-            The Legacy of AVIAN 2027
+            The Legacy of AVIAN 2K27
           </h1>
           <p className="font-editorial italic text-xl sm:text-2xl text-ivory">
             {config.primary_tagline}

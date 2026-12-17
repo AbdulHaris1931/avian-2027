@@ -15,7 +15,7 @@ export function PublicFooter() {
             <div className="flex items-center gap-3">
               <img
                 src={BRAND_ASSETS.avianCrest}
-                alt="AVIAN 2027 Crest"
+                alt="AVIAN 2K27 Crest"
                 className="h-14 w-14 object-contain"
               />
               <div>

@@ -53,7 +53,7 @@ export function HomePage() {
   useDocumentMeta({
     title: 'The Crimson Serpent Kingdom — Official Management Meet',
     description:
-      'AVIAN 2027 organized by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur. Born to Lead. Destined to Rule.',
+      'AVIAN 2K27 organized by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur. Born to Lead. Destined to Rule.',
     eventConfig: config,
   });
 
@@ -100,7 +100,7 @@ export function HomePage() {
             P R E S E N T S
           </p>
 
-          {/* Official Untouched AVIAN 2027 Crest */}
+          {/* Official Untouched AVIAN 2K27 Crest */}
           <div className="relative my-5 sm:my-7">
             <img
               src={BRAND_ASSETS.avianCrest}
@@ -211,7 +211,7 @@ export function HomePage() {
                 COMING SOON
               </p>
               <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
-                The official championship date and reporting schedule for <strong className="text-ivory">AVIAN 2027</strong> will be announced by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.
+                The official championship date and reporting schedule for <strong className="text-ivory">AVIAN 2K27</strong> will be announced by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.
               </p>
               <p className="mt-4 font-heading text-xs tracking-[0.22em] text-gold uppercase">
                 {config.secondary_tagline}
@@ -404,7 +404,7 @@ export function HomePage() {
               The Royal Code
             </h2>
             <p className="text-sm text-ivory-muted leading-relaxed">
-              Every contender entering AVIAN 2027 abides by institutional discipline, fair play, and verified delegate identity.
+              Every contender entering AVIAN 2K27 abides by institutional discipline, fair play, and verified delegate identity.
             </p>
             {config.brochure_url ? (
               <a
@@ -472,7 +472,7 @@ export function HomePage() {
             </h2>
             <OrnamentalDivider className="my-5" />
             <p className="text-sm text-ivory-muted">
-              Patrons, Principal, Head of Department, Faculty Advisors, and Student Coordinators steering AVIAN 2027.
+              Patrons, Principal, Head of Department, Faculty Advisors, and Student Coordinators steering AVIAN 2K27.
             </p>
           </div>
 
@@ -743,7 +743,7 @@ export function HomePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
             >
-              Register for AVIAN 2027
+              Register for AVIAN 2K27
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>

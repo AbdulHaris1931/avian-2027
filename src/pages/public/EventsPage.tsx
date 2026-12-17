@@ -11,7 +11,7 @@ export function EventsPage() {
 
   useDocumentMeta({
     title: 'Competitions — The Battleground',
-    description: 'Explore all AVIAN 2027 management competitions including Best Manager, Business Quiz, Marketing, Business Plan, HR, Finance, Ad Zap, and Photography.',
+    description: 'Explore all AVIAN 2K27 management competitions including Best Manager, Business Quiz, Marketing, Business Plan, HR, Finance, Ad Zap, and Photography.',
   });
 
   const filtered = useMemo(() => {

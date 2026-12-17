@@ -10,7 +10,7 @@ interface DocumentMetaOptions {
 
 export function useDocumentMeta({ title, description, noIndex = false, eventConfig }: DocumentMetaOptions) {
   useEffect(() => {
-    document.title = `${title} | AVIAN 2027 — AVASC Thanjavur`;
+    document.title = `${title} | AVIAN 2K27 — AVASC Thanjavur`;
 
     if (description) {
       let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');

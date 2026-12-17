@@ -15,12 +15,12 @@ export function PublicNavbar() {
         <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
           <img
             src={BRAND_ASSETS.avianCrest}
-            alt="AVIAN 2027"
+            alt="AVIAN 2K27"
             className="h-9 w-9 lg:h-10 lg:w-10 object-contain transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex flex-col leading-none">
             <span className="font-heading text-sm sm:text-base font-bold tracking-[0.18em] text-champagne">
-              AVIAN 2027
+              AVIAN 2K27
             </span>
             <span className="font-body text-[9px] sm:text-[10px] tracking-[0.2em] text-ivory-muted uppercase mt-0.5">
               Management Meet
