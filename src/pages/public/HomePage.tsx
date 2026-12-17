@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronDown,
@@ -9,7 +9,6 @@ import {
   ExternalLink,
   Crown,
   Download,
-  Clock,
   Phone,
   Calendar,
   ArrowRight,
@@ -19,34 +18,9 @@ import { BRAND_ASSETS, GENERAL_RULES_SECTIONS } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { CornerFiligree, OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
+import { RoyalCountdown } from '@/components/cinematic/RoyalCountdown';
 import { EventPosterCard } from '@/components/events/EventPosterCard';
 import { Reveal } from '@/components/ui/Reveal';
-
-interface CountdownParts {
-  days: string;
-  hours: string;
-  minutes: string;
-  seconds: string;
-  expired: boolean;
-}
-
-function computeCountdown(targetIso: string | null): CountdownParts | null {
-  if (!targetIso) return null;
-  const diff = new Date(targetIso).getTime() - Date.now();
-  if (Number.isNaN(diff)) return null;
-  if (diff <= 0) return { days: '00', hours: '00', minutes: '00', seconds: '00', expired: true };
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-  return {
-    days: String(days).padStart(2, '0'),
-    hours: String(hours).padStart(2, '0'),
-    minutes: String(minutes).padStart(2, '0'),
-    seconds: String(seconds).padStart(2, '0'),
-    expired: false,
-  };
-}
 
 export function HomePage() {
   const { config, events, schedules, coordinators, results, faqs } = useSite();
@@ -54,19 +28,9 @@ export function HomePage() {
   useDocumentMeta({
     title: 'The Crimson Serpent Kingdom — Official Management Meet',
     description:
-      'AVIAN 2K27 organized by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur. Born to Lead. Destined to Rule.',
+      'AVIAN 2K27 organized by the PG Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur. Master the Game, Not the Noise.',
     eventConfig: config,
   });
-
-  const [countdown, setCountdown] = useState<CountdownParts | null>(() =>
-    computeCountdown(config.event_date)
-  );
-  useEffect(() => {
-    setCountdown(computeCountdown(config.event_date));
-    if (!config.event_date) return;
-    const id = window.setInterval(() => setCountdown(computeCountdown(config.event_date)), 1000);
-    return () => window.clearInterval(id);
-  }, [config.event_date]);
 
   const [openRule, setOpenRule] = useState<string>(GENERAL_RULES_SECTIONS[0].id);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
@@ -77,13 +41,13 @@ export function HomePage() {
       {/* SECTION 01 — THE KINGDOM / HERO                                   */}
       {/* ================================================================= */}
       <section className="relative min-h-[calc(100dvh-118px)] lg:min-h-[calc(100dvh-150px)] flex items-center justify-center overflow-hidden bg-void px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
-        {/* Breathing Crimson Atmospheric Backlight */}
+        {/* Breathing Crimson Atmospheric Backlight (zero-blur GPU-friendly radial gradient) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[480px] w-[480px] sm:h-[680px] sm:w-[680px] rounded-full blur-[105px] animate-crimson-aura"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[580px] w-[580px] sm:h-[820px] sm:w-[820px] rounded-full animate-crimson-aura"
           style={{
             background:
-              'radial-gradient(circle, rgba(146,11,11,0.44) 0%, rgba(56,6,6,0.3) 46%, rgba(0,0,0,0) 74%)',
+              'radial-gradient(circle, rgba(146,11,11,0.36) 0%, rgba(92,8,8,0.22) 32%, rgba(56,6,6,0.10) 56%, rgba(0,0,0,0) 74%)',
           }}
         />
 
@@ -95,7 +59,7 @@ export function HomePage() {
         {/* Central Crest Stage */}
         <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center text-center">
           <p className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.26em] text-gold uppercase">
-            National Level Management Meet · Department of Business Administration
+            National Level Management Meet · PG Department of Business Administration
           </p>
           <p className="mt-1.5 font-heading text-[11px] sm:text-xs tracking-[0.55em] text-ivory/80 uppercase">
             P R E S E N T S
@@ -126,7 +90,7 @@ export function HomePage() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
             <span className="inline-flex items-center gap-1.5 border border-gold/45 bg-obsidian/90 px-3 py-1.5 text-champagne">
               <Calendar className="h-3.5 w-3.5 text-gold" />
-              Feb 03, 2027 (Wed) · 09:00 AM
+              Feb 03, 2027 (Wed) · Report Before 9:00 AM
             </span>
             <span className="btn-gold-shimmer inline-flex items-center gap-1.5 border border-gold/45 bg-burgundy/60 px-3 py-1.5 text-champagne font-semibold">
               <Trophy className="h-3.5 w-3.5 text-gold" />
@@ -134,7 +98,7 @@ export function HomePage() {
             </span>
             <span className="inline-flex items-center gap-1.5 border border-antique-gold/45 bg-obsidian/90 px-3 py-1.5 text-ivory">
               <IndianRupee className="h-3.5 w-3.5 text-gold" />
-              Fee: ₹150 / Student · Spot Reg Available
+              Fee: ₹150 / Participant · Lunch &amp; Refreshments Included
             </span>
           </div>
 
@@ -168,72 +132,18 @@ export function HomePage() {
           </h2>
           <OrnamentalDivider className="my-5" />
 
-          {countdown ? (
-            <>
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-                {[
-                  { label: 'Days', value: countdown.days, tick: false },
-                  { label: 'Hours', value: countdown.hours, tick: false },
-                  { label: 'Minutes', value: countdown.minutes, tick: false },
-                  { label: 'Seconds', value: countdown.seconds, tick: true },
-                ].map((unit, idx) => (
-                  <Reveal key={unit.label} delay={idx * 70}>
-                    <div className="bg-obsidian border-engraved py-6 px-4 flex flex-col items-center">
-                      <span
-                        key={unit.tick ? unit.value : unit.label}
-                        className={`font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold-metallic tabular-nums ${
-                          unit.tick ? 'animate-countdown-tick' : ''
-                        }`}
-                      >
-                        {unit.value}
-                      </span>
-                      <span className="mt-2 font-heading text-[11px] tracking-[0.26em] text-ivory-muted uppercase">
-                        {unit.label}
-                      </span>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-ivory-muted">
-                <span className="inline-flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-gold" />
-                  Event Date:{' '}
-                  <strong className="text-ivory">
-                    {new Date(config.event_date!).toLocaleDateString('en-IN', { dateStyle: 'long' })}
-                  </strong>
-                </span>
-                {config.registration_deadline && (
-                  <span className="inline-flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-gold" />
-                    Deadline:{' '}
-                    <strong className="text-ivory">
-                      {new Date(config.registration_deadline).toLocaleDateString('en-IN', { dateStyle: 'long' })}
-                    </strong>
-                  </span>
-                )}
-              </div>
-            </>
-          ) : (
-            <div className="mx-auto mt-8 max-w-2xl bg-obsidian/90 border-engraved p-8 sm:p-10 relative">
-              <CornerFiligree />
-              <p className="font-display text-2xl sm:text-3xl text-gold-metallic tracking-[0.14em]">
-                COMING SOON
-              </p>
-              <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
-                The official championship date and reporting schedule for <strong className="text-ivory">AVIAN 2K27</strong> will be announced by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.
-              </p>
-              <p className="mt-4 font-heading text-xs tracking-[0.22em] text-gold uppercase">
-                {config.secondary_tagline}
-              </p>
-            </div>
-          )}
+          <RoyalCountdown
+            eventDate={config.event_date}
+            registrationDeadline={config.registration_deadline}
+            secondaryTagline={config.secondary_tagline}
+          />
         </div>
       </section>
 
       {/* ================================================================= */}
       {/* SECTION 03 — THE LEGACY / ABOUT                                   */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian">
+      <section className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian">
         <div className="mx-auto max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <Reveal className="lg:col-span-5 space-y-6">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.08em] text-champagne leading-tight">
@@ -251,7 +161,7 @@ export function HomePage() {
               />
               <div>
                 <p className="font-heading text-xs font-semibold tracking-[0.16em] text-ivory uppercase">
-                  Department of Business Administration
+                  PG Department of Business Administration
                 </p>
                 <p className="text-xs text-ivory-muted">
                   Annai Vailankanni Arts and Science College, Thanjavur
@@ -263,7 +173,7 @@ export function HomePage() {
           <Reveal delay={100} className="lg:col-span-7 relative bg-dark-marble border-engraved p-8 sm:p-10 space-y-6">
             <CornerFiligree />
             <p className="text-base sm:text-lg text-ivory leading-relaxed">
-              AVIAN 2K27 is the flagship National Level Management Meet hosted by the Department of Business Administration at Annai Vailankanni Arts and Science College, Thanjavur on Wednesday, February 3, 2027. Designed to challenge emerging business leaders across institutions, AVIAN brings together strategy, leadership, creativity, and stage presence.
+              AVIAN 2K27 is the flagship National Level Management Meet hosted by the PG Department of Business Administration at Annai Vailankanni Arts and Science College, Thanjavur on Wednesday, February 3, 2027. Designed to challenge emerging business leaders across institutions, AVIAN brings together managerial abilities, business knowledge, creativity, leadership qualities, and hidden talents.
             </p>
             <p className="text-sm sm:text-base text-ivory-muted leading-relaxed">
               Every arena is forged to test real-world executive rigor — from crisis boardrooms and capital-market valuation to brand warfare, venture architecture, and people leadership. Here, theoretical knowledge is tempered into decisive action.
@@ -291,7 +201,7 @@ export function HomePage() {
       {/* ================================================================= */}
       <section
         id="battleground"
-        className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25"
+        className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25"
       >
         <div className="mx-auto max-w-[1360px]">
           <Reveal className="max-w-2xl">
@@ -299,7 +209,7 @@ export function HomePage() {
               The Battleground
             </h2>
             <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
-              Nine official National Level Management Meet competitions — from Best Manager and Business Quiz to IPL Auction, Corporate Walk, Ad Zap, Mime, Dance, Reels, and Business Plan.
+              Nine official National Level Management Meet competitions — from Best Manager and Business Quiz to IPL Auction, Corporate Walk, Ad-Zap, Mime, Talentia, Reels Making, and Business Plan.
             </p>
           </Reveal>
 
@@ -325,7 +235,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 05 — THE ROYAL TREASURES                                  */}
       {/* ================================================================= */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-serpent-scales border-t border-antique-gold/25">
+      <section className="cv-auto relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-serpent-scales border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1360px]">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -364,7 +274,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 06 — THE ROYAL TIMELINE                                   */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
+      <section className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1000px]">
           <div className="text-center mb-14">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -409,31 +319,34 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 07 — THE ROYAL CODE (RULES & BROCHURE)                    */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
+      <section className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-5">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-champagne">
               The Royal Code
             </h2>
             <p className="text-sm text-ivory-muted leading-relaxed">
-              Every contender entering AVIAN 2K27 abides by institutional discipline, fair play, and verified delegate identity.
+              Every contender entering AVIAN 2K27 abides by institutional discipline, fair play, single-event participation, and verified delegate identity.
             </p>
-            {config.brochure_url ? (
-              <a
-                href={config.brochure_url}
-                target="_blank"
-                rel="noopener noreferrer"
+            <div className="flex flex-wrap gap-3">
+              {config.brochure_url && (
+                <a
+                  href={config.brochure_url}
+                  download="AVIAN-2K27-Rules-and-Regulations.pdf"
+                  className="inline-flex items-center gap-2 bg-gold-metallic px-5 py-3 font-heading text-xs font-bold tracking-[0.16em] text-obsidian uppercase hover:brightness-110 transition-all"
+                >
+                  <Download className="h-4 w-4" />
+                  Download Rules PDF
+                </a>
+              )}
+              <Link
+                to="/rules"
                 className="inline-flex items-center gap-2 border border-gold/65 bg-surface px-5 py-3 font-heading text-xs tracking-[0.16em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
               >
-                <Download className="h-4 w-4" />
-                Download Official Brochure
-              </a>
-            ) : (
-              <div className="border border-antique-gold/30 bg-surface p-4 text-xs text-ivory-muted flex items-start gap-2.5">
-                <ScrollText className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                <span>The official downloadable PDF brochure will be linked here once uploaded by administrators.</span>
-              </div>
-            )}
+                <ScrollText className="h-4 w-4" />
+                View All Rules
+              </Link>
+            </div>
           </div>
 
           <div className="lg:col-span-8 space-y-3">
@@ -476,7 +389,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 08 — THE ROYAL COUNCIL (ORGANIZING COMMITTEE)             */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
+      <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1360px]">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -490,10 +403,10 @@ export function HomePage() {
 
           {coordinators.length > 0 && (
             <div className="mt-12 space-y-10">
-              {/* Program Convener */}
+              {/* HOD & Convener */}
               <div className="mx-auto max-w-md">
                 <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-3">
-                  Program Convener
+                  HOD &amp; Convener
                 </p>
                 {coordinators
                   .filter((c) => c.group_type === 'hod')
@@ -576,7 +489,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 09 — HALL OF CHAMPIONS                                    */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
+      <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] text-center">
           <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
             Hall of Champions
@@ -615,7 +528,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 10 — FREQUENTLY ASKED QUESTIONS                           */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
+      <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[960px]">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
@@ -659,7 +572,7 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 11 — VENUE AND CONTACT                                    */}
       {/* ================================================================= */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
+      <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <div className="bg-dark-marble border-engraved p-8 sm:p-10 flex flex-col justify-between space-y-6">
             <div>
@@ -705,7 +618,7 @@ export function HomePage() {
                 Official Organizing Desk
               </h3>
               <p className="mt-2 text-sm text-ivory-muted leading-relaxed">
-                Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
+                PG Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
               </p>
               <div className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between border-b border-antique-gold/20 pb-2.5">
@@ -732,10 +645,14 @@ export function HomePage() {
       {/* ================================================================= */}
       {/* SECTION 12 — FINAL CALL TO ACTION                                 */}
       {/* ================================================================= */}
-      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-void border-t border-antique-gold/35 overflow-hidden text-center">
+      <section className="cv-auto relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-void border-t border-antique-gold/35 overflow-hidden text-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[580px] rounded-full blur-[110px] bg-crimson/40 animate-crimson-aura"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[520px] w-[720px] rounded-full animate-crimson-aura"
+          style={{
+            background:
+              'radial-gradient(ellipse, rgba(146,11,11,0.34) 0%, rgba(56,6,6,0.16) 45%, rgba(0,0,0,0) 72%)',
+          }}
         />
         <Crown
           aria-hidden="true"

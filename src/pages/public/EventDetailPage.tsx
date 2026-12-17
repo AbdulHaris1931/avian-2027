@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Users, User, MapPin, Clock, CheckCircle2, ShieldAlert, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Users, User, MapPin, Clock, CheckCircle2, ShieldAlert, ExternalLink, Download } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
@@ -53,6 +53,11 @@ export function EventDetailPage() {
             {event.title}
           </h1>
           <p className="mt-1 font-editorial italic text-2xl text-gold">{event.subtitle}</p>
+          {event.tagline && (
+            <p className="mt-2 font-editorial italic text-base sm:text-lg text-champagne/90">
+              &ldquo;{event.tagline}&rdquo;
+            </p>
+          )}
 
           {event.artwork_url && (
             <div className="mt-6 overflow-hidden border border-antique-gold/45 bg-obsidian aspect-video max-h-[380px] w-full">
@@ -79,17 +84,20 @@ export function EventDetailPage() {
                 Format
               </p>
               <p className="mt-1 font-medium text-ivory">
-                {event.participation_type === 'individual'
-                  ? 'Individual'
-                  : `Team (${event.min_team_size}–${event.max_team_size})`}
+                {event.team_limit_label ||
+                  (event.participation_type === 'individual'
+                    ? 'Individual'
+                    : `Team (${event.min_team_size}–${event.max_team_size})`)}
               </p>
             </div>
             <div>
               <p className="text-xs text-ivory-muted flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5 text-gold" />
-                Schedule Slot
+                Duration &amp; Rounds
               </p>
-              <p className="mt-1 font-medium text-ivory">{event.schedule_slot || 'TBA'}</p>
+              <p className="mt-1 font-medium text-ivory">
+                {event.duration || event.schedule_slot || 'TBA'}
+              </p>
             </div>
             <div>
               <p className="text-xs text-ivory-muted flex items-center gap-1.5">
@@ -122,10 +130,53 @@ export function EventDetailPage() {
             >
               General Rules
             </Link>
+            {config.brochure_url && (
+              <a
+                href={config.brochure_url}
+                download="AVIAN-2K27-Rules-and-Regulations.pdf"
+                className="inline-flex items-center justify-center gap-2 border border-gold/60 bg-obsidian px-6 py-3.5 font-heading text-xs tracking-[0.18em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download Rules PDF
+              </a>
+            )}
           </div>
         </div>
 
         <OrnamentalDivider className="my-10" />
+
+        {/* Sub-Events Showcase (e.g. SPARK — Talentia) */}
+        {event.sub_events && event.sub_events.length > 0 && (
+          <section className="mb-6 bg-dark-marble border-engraved p-6 sm:p-8 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
+                  Included Categories
+                </p>
+                <h2 className="mt-1 font-heading text-lg sm:text-xl font-semibold text-champagne tracking-[0.06em] uppercase">
+                  {event.title} — {event.subtitle} Sub-Events
+                </h2>
+              </div>
+              <span className="border border-gold/45 bg-obsidian px-3 py-1 text-[11px] font-heading tracking-[0.14em] text-champagne uppercase">
+                All 4 within 5 Mins · Max 1 Opt-Out
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {event.sub_events.map((sub, idx) => (
+                <div
+                  key={sub.title}
+                  className="bg-obsidian border border-antique-gold/35 p-4 space-y-1.5"
+                >
+                  <p className="font-heading text-[10px] tracking-[0.2em] text-gold uppercase">
+                    0{idx + 1} · {sub.category}
+                  </p>
+                  <h3 className="font-heading text-base font-bold text-champagne">{sub.title}</h3>
+                  <p className="text-xs text-ivory-muted">{sub.limit}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Structured Details */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -196,8 +247,16 @@ export function EventDetailPage() {
                   ))}
                 </div>
               ) : (
-                <p className="mt-2 text-xs text-ivory-muted">
-                  Event coordinator details will be displayed here once confirmed in the Admin Dashboard.
+                <p className="mt-2 text-xs text-ivory-muted leading-relaxed">
+                  For event queries, contact Staff Co-ordinators Mrs. S. Rosy Felciya (
+                  <a href="tel:7339589681" className="text-gold hover:underline">
+                    7339589681
+                  </a>
+                  ) or Mrs. J. Keerthana (
+                  <a href="tel:9952855525" className="text-gold hover:underline">
+                    9952855525
+                  </a>
+                  ).
                 </p>
               )}
             </div>

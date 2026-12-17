@@ -30,6 +30,7 @@ export interface CompetitionEvent {
   roman_index: string;
   title: string;
   subtitle: string;
+  tagline?: string;
   category: string;
   short_description: string;
   full_description: string;
@@ -38,6 +39,13 @@ export interface CompetitionEvent {
   participation_type: ParticipationType;
   min_team_size: number;
   max_team_size: number;
+  team_limit_label?: string;
+  duration?: string;
+  sub_events?: Array<{
+    title: string;
+    category: string;
+    limit: string;
+  }>;
   eligibility: string;
   fee_inr: number;
   max_capacity: number;

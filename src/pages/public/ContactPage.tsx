@@ -56,7 +56,7 @@ export function ContactPage() {
               Department Helpdesk
             </h2>
             <p className="text-sm text-ivory-muted">
-              Department of Business Administration, Annai Vailankanni Arts and Science College.
+              PG Department of Business Administration, Annai Vailankanni Arts and Science College.
             </p>
             <div className="space-y-3 text-sm">
               <div className="flex items-center gap-3 text-ivory">

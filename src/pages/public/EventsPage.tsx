@@ -12,7 +12,8 @@ export function EventsPage() {
 
   useDocumentMeta({
     title: 'Competitions — The Battleground',
-    description: 'Explore all AVIAN 2K27 management competitions including Best Manager, Business Quiz, Marketing, Business Plan, HR, Finance, Ad Zap, and Photography.',
+    description:
+      'Explore all 9 official AVIAN 2K27 competitions: MINDX (Best Manager), BIZIQ (Business Quiz), ELITE (Corporate Walk), GESTO (Mime), ADVA (Ad-Zap), BIDEX (IPL Auction), SPARK (Talentia), CREOVA (Reels Making), and VENTIQ (Business Plan).',
   });
 
   const filtered = useMemo(() => {

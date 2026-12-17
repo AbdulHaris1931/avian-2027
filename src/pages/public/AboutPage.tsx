@@ -8,7 +8,8 @@ export function AboutPage() {
   const { config } = useSite();
   useDocumentMeta({
     title: 'About AVIAN 2K27 — The Legacy',
-    description: 'Learn about AVIAN 2K27, the intercollegiate management meet organized by the Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur.',
+    description:
+      'Learn about AVIAN 2K27, the National Level Management Meet organized by the PG Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.',
   });
 
   return (
@@ -32,7 +33,7 @@ export function AboutPage() {
         <section className="bg-dark-marble border-engraved p-8 sm:p-12 space-y-6 text-ivory leading-relaxed">
           <p className="text-base sm:text-lg">
             <strong>AVIAN 2K27</strong> is the flagship National Level Management Meet hosted by the{' '}
-            <strong className="text-champagne">Department of Business Administration</strong>, Annai Vailankanni Arts and Science College, Thanjavur on <strong>Wednesday, February 3, 2027</strong>.
+            <strong className="text-champagne">PG Department of Business Administration</strong>, Annai Vailankanni Arts and Science College, Thanjavur on <strong>Wednesday, February 3, 2027</strong>.
           </p>
           <p className="text-sm sm:text-base text-ivory-muted">
             Conceived around the emblem of <em>The Crimson Serpent Kingdom</em>, AVIAN represents sharp strategic foresight, executive composure, ethical ambition, and decisive leadership. Rather than testing rote theory, every arena challenges undergraduate and postgraduate students to navigate real corporate dilemmas, financial volatility, brand positioning, people leadership, and entrepreneurial defense.

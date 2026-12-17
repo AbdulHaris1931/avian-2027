@@ -1,0 +1,10 @@
+# Exclude raw source/design files from Vercel deployment uploads
+AVIAN TITLE.png
+avasc_logo_graded.png
+meet 2k27.pdf
+DESIGN.md
+ARCHITECTURE.md
+README.md
+netlify.toml
+dist
+.DS_Store

@@ -28,7 +28,7 @@ export function PublicFooter() {
               </div>
             </div>
             <p className="text-sm text-ivory-muted leading-relaxed">
-              National Level Management Meet organized by the Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
+              National Level Management Meet organized by the PG Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
             </p>
             <div className="flex items-center gap-2.5 pt-1">
               <img
@@ -115,7 +115,7 @@ export function PublicFooter() {
 
         <div className="mt-12 pt-6 border-t border-antique-gold/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted">
           <p>
-            © 2027 AVIAN 2K27 — Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
+            © 2027 AVIAN 2K27 — PG Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
           </p>
           <div className="flex items-center gap-5">
             <Link to="/privacy" className="hover:text-champagne">Privacy Policy</Link>

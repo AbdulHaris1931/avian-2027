@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Crown,
@@ -30,7 +31,7 @@ interface EventPosterCardProps {
   event: CompetitionEvent;
 }
 
-export function EventPosterCard({ event }: EventPosterCardProps) {
+export const EventPosterCard = memo(function EventPosterCard({ event }: EventPosterCardProps) {
   const { config } = useSite();
   const Icon = MOTIF_ICONS[event.accent_motif] || Crown;
   const spotsLeft = Math.max(0, event.max_capacity - event.registered_count);
@@ -38,11 +39,12 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
   const isClosed = !event.registration_open || isFull;
 
   const teamLabel =
-    event.participation_type === 'individual'
+    event.team_limit_label ||
+    (event.participation_type === 'individual'
       ? 'Individual'
       : event.min_team_size === event.max_team_size
       ? `Team of ${event.min_team_size}`
-      : `Team (${event.min_team_size}–${event.max_team_size})`;
+      : `Team (${event.min_team_size}–${event.max_team_size})`);
 
   return (
     <article className="event-poster-card group relative flex h-full flex-col justify-between bg-dark-marble border-engraved rounded-xs overflow-hidden hover:border-gold/80">
@@ -130,8 +132,13 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
           <div className="text-right text-ivory-muted">
             {event.fee_inr > 0 ? `₹${event.fee_inr}` : 'Free Entry'}
           </div>
-          <div className="col-span-2 text-[11px] text-ivory-muted">
-            Eligibility: <span className="text-ivory">{event.eligibility}</span>
+          <div className="col-span-2 flex items-center justify-between gap-2 text-[11px] text-ivory-muted">
+            <span>
+              Eligibility: <span className="text-ivory">{event.eligibility}</span>
+            </span>
+            {event.duration && (
+              <span className="text-gold/90 font-medium text-right">{event.duration}</span>
+            )}
           </div>
         </div>
 
@@ -161,4 +168,4 @@ export function EventPosterCard({ event }: EventPosterCardProps) {
       </div>
     </article>
   );
-}
+});

@@ -12,7 +12,7 @@ export function PrivacyPage() {
         <OrnamentalDivider />
         <div className="bg-dark-marble border-engraved p-8 space-y-4 text-sm text-ivory-muted leading-relaxed">
           <p>
-            The Department of Management Studies, Annai Vailankanni Arts and Science College, Thanjavur collects only the minimum participant data required to administer <strong className="text-ivory">AVIAN 2K27</strong> registrations, issue Digital Event Passes, verify attendance, and generate official certificates.
+            The PG Department of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur collects only the minimum participant and accompanying faculty data required to administer <strong className="text-ivory">AVIAN 2K27</strong> registrations, verify attendance, and issue official participation certificates.
           </p>
           <p>
             Participant records (email addresses, mobile numbers, payment proofs) are strictly protected by Row Level Security and are never publicly listed or sold to third parties. Public QR pass verification displays only authenticity status, Registration ID, participant name, institution, and registered events.
@@ -37,13 +37,13 @@ export function TermsPage() {
         <OrnamentalDivider />
         <div className="bg-dark-marble border-engraved p-8 space-y-4 text-sm text-ivory-muted leading-relaxed">
           <p>
-            By registering for AVIAN 2K27, participants confirm that all personal and institutional information submitted is accurate and agree to abide by the official Royal Code and competition rules.
+            By registering for AVIAN 2K27, participants confirm that all personal and institutional information submitted is accurate and agree to abide by the official General Instructions and Event-Wise Rules &amp; Regulations.
           </p>
           <p>
-            Manual payment submissions remain in <em>Pending Verification</em> until confirmed by authorized faculty coordinators. Online payments are confirmed solely upon verified payment gateway confirmation.
+            A participant may take part in only one event (dual registration is strictly prohibited), and no changes in team members will be permitted after registration. Registration fee is ₹150/- per participant; spot registration is accepted only with prior phone intimation before the registration desk closes at 10:00 A.M.
           </p>
           <p>
-            The organizing committee reserves the right to verify College ID cards at check-in and to disqualify entries violating eligibility or academic integrity standards.
+            The organizing committee reserves the right to verify College ID cards or Bonafide certificates at check-in. Any indiscipline by a participant or team will result in disqualification of the entire team, and the judges&rsquo; decision will be final and binding.
           </p>
         </div>
       </div>
