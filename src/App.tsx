@@ -19,7 +19,7 @@ const TermsPage = lazy(() => import('@/pages/public/LegalPages').then((m) => ({ 
 
 function RouteFallback() {
   return (
-    <div className="min-h-[60dvh] flex items-center justify-center bg-obsidian text-gold font-heading text-xs tracking-[0.24em] uppercase">
+    <div className="min-h-[60dvh] flex items-center justify-center bg-obsidian text-gold font-heading text-xs tracking-[0.13em] uppercase">
       Loading…
     </div>
   );

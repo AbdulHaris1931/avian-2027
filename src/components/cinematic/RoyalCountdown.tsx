@@ -70,7 +70,7 @@ export function RoyalCountdown({
     return (
       <div className="mx-auto mt-8 max-w-2xl bg-obsidian/90 border-engraved p-8 sm:p-10 relative">
         <CornerFiligree />
-        <p className="font-display text-2xl sm:text-3xl text-gold-metallic tracking-[0.14em]">
+        <p className="font-display text-2xl sm:text-3xl text-gold-metallic tracking-[0.01em]">
           COMING SOON
         </p>
         <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
@@ -78,7 +78,7 @@ export function RoyalCountdown({
           <strong className="text-ivory">AVIAN 2K27</strong> will be announced by the PG Department
           of Business Administration, Annai Vailankanni Arts and Science College, Thanjavur.
         </p>
-        <p className="mt-4 font-heading text-xs tracking-[0.22em] text-gold uppercase">
+        <p className="mt-4 font-heading text-xs tracking-[0.12em] text-gold uppercase">
           {secondaryTagline}
         </p>
       </div>
@@ -99,7 +99,7 @@ export function RoyalCountdown({
               <span className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold-metallic tabular-nums">
                 {unit.value}
               </span>
-              <span className="mt-2 font-heading text-[11px] tracking-[0.26em] text-ivory-muted uppercase">
+              <span className="mt-2 font-heading text-[11px] tracking-[0.03em] text-ivory-muted uppercase">
                 {unit.label}
               </span>
             </div>

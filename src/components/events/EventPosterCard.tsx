@@ -61,7 +61,7 @@ export const EventPosterCard = memo(function EventPosterCard({ event }: EventPos
               </span>
             )}
             <span
-              className={`px-2.5 py-0.5 text-[10px] font-heading uppercase tracking-[0.16em] border ${
+              className={`px-2.5 py-0.5 text-[10px] font-heading uppercase tracking-[0.09em] border ${
                 isClosed
                   ? 'border-ruby/60 bg-burgundy/80 text-champagne'
                   : 'border-gold/50 bg-obsidian/85 text-gold'
@@ -107,7 +107,7 @@ export const EventPosterCard = memo(function EventPosterCard({ event }: EventPos
           )}
         </div>
 
-        <p className="font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
+        <p className="font-heading text-[11px] tracking-[0.12em] text-gold uppercase">
           {event.category}
         </p>
         <h3 className="mt-1.5 font-heading text-2xl font-bold tracking-[0.04em] text-champagne group-hover:text-gold transition-colors">
@@ -145,7 +145,7 @@ export const EventPosterCard = memo(function EventPosterCard({ event }: EventPos
         <div className="flex items-center gap-3 pt-1">
           <Link
             to={`/events/${event.slug}`}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 border border-antique-gold/55 bg-obsidian px-3 py-2.5 font-heading text-[11px] font-semibold tracking-[0.16em] text-champagne uppercase hover:border-gold hover:bg-surface-elevated transition-colors whitespace-nowrap"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 border border-antique-gold/55 bg-obsidian px-3 py-2.5 font-heading text-[11px] font-semibold tracking-[0.09em] text-champagne uppercase hover:border-gold hover:bg-surface-elevated transition-colors whitespace-nowrap"
           >
             View Details
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -155,12 +155,12 @@ export const EventPosterCard = memo(function EventPosterCard({ event }: EventPos
               href={config.registration_form_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center bg-gold-metallic px-3 py-2.5 font-heading text-[11px] font-bold tracking-[0.16em] text-obsidian uppercase hover:brightness-110 transition-all whitespace-nowrap"
+              className="flex-1 inline-flex items-center justify-center bg-gold-metallic px-3 py-2.5 font-heading text-[11px] font-bold tracking-[0.09em] text-obsidian uppercase hover:brightness-110 transition-all whitespace-nowrap"
             >
               Register
             </a>
           ) : (
-            <span className="flex-1 inline-flex items-center justify-center border border-crimson/50 bg-surface-elevated px-3 py-2.5 font-heading text-[11px] tracking-[0.16em] text-ivory-muted uppercase cursor-not-allowed">
+            <span className="flex-1 inline-flex items-center justify-center border border-crimson/50 bg-surface-elevated px-3 py-2.5 font-heading text-[11px] tracking-[0.09em] text-ivory-muted uppercase cursor-not-allowed">
               Closed
             </span>
           )}

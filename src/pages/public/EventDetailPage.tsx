@@ -33,7 +33,7 @@ export function EventDetailPage() {
       <div className="mx-auto max-w-[1120px]">
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 text-xs font-heading tracking-[0.18em] text-ivory-muted uppercase hover:text-gold"
+          className="inline-flex items-center gap-2 text-xs font-heading tracking-[0.05em] text-ivory-muted uppercase hover:text-gold"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Events
         </Link>
@@ -41,10 +41,10 @@ export function EventDetailPage() {
         {/* Hero Banner */}
         <div className="mt-6 bg-dark-marble border-engraved-strong p-8 sm:p-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="font-heading text-xs tracking-[0.24em] text-gold uppercase">
+            <span className="font-heading text-xs tracking-[0.13em] text-gold uppercase">
               Arena {event.roman_index} · {event.category}
             </span>
-            <span className="border border-gold/50 bg-obsidian px-3 py-1 font-heading text-[11px] tracking-[0.18em] text-champagne uppercase">
+            <span className="border border-gold/50 bg-obsidian px-3 py-1 font-heading text-[11px] tracking-[0.05em] text-champagne uppercase">
               {event.registration_open && spotsLeft > 0 ? 'Registration Open' : 'Registration Closed'}
             </span>
           </div>
@@ -119,14 +119,14 @@ export function EventDetailPage() {
               href={config.registration_form_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase hover:brightness-110 transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.05em] text-obsidian uppercase hover:brightness-110 transition-all"
             >
               Register for {event.title}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <Link
               to="/rules"
-              className="inline-flex items-center justify-center border border-antique-gold/60 px-6 py-3.5 font-heading text-xs tracking-[0.18em] text-champagne uppercase hover:border-gold"
+              className="inline-flex items-center justify-center border border-antique-gold/60 px-6 py-3.5 font-heading text-xs tracking-[0.05em] text-champagne uppercase hover:border-gold"
             >
               General Rules
             </Link>
@@ -134,7 +134,7 @@ export function EventDetailPage() {
               <a
                 href={config.brochure_url}
                 download="AVIAN-2K27-Rules-and-Regulations.pdf"
-                className="inline-flex items-center justify-center gap-2 border border-gold/60 bg-obsidian px-6 py-3.5 font-heading text-xs tracking-[0.18em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+                className="inline-flex items-center justify-center gap-2 border border-gold/60 bg-obsidian px-6 py-3.5 font-heading text-xs tracking-[0.05em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download Rules PDF
@@ -150,14 +150,14 @@ export function EventDetailPage() {
           <section className="mb-6 bg-dark-marble border-engraved p-6 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
+                <p className="font-heading text-[11px] tracking-[0.12em] text-gold uppercase">
                   Included Categories
                 </p>
                 <h2 className="mt-1 font-heading text-lg sm:text-xl font-semibold text-champagne tracking-[0.06em] uppercase">
                   {event.title} — {event.subtitle} Sub-Events
                 </h2>
               </div>
-              <span className="border border-gold/45 bg-obsidian px-3 py-1 text-[11px] font-heading tracking-[0.14em] text-champagne uppercase">
+              <span className="border border-gold/45 bg-obsidian px-3 py-1 text-[11px] font-heading tracking-[0.03em] text-champagne uppercase">
                 All 4 within 5 Mins · Max 1 Opt-Out
               </span>
             </div>
@@ -167,7 +167,7 @@ export function EventDetailPage() {
                   key={sub.title}
                   className="bg-obsidian border border-antique-gold/35 p-4 space-y-1.5"
                 >
-                  <p className="font-heading text-[10px] tracking-[0.2em] text-gold uppercase">
+                  <p className="font-heading text-[10px] tracking-[0.11em] text-gold uppercase">
                     0{idx + 1} · {sub.category}
                   </p>
                   <h3 className="font-heading text-base font-bold text-champagne">{sub.title}</h3>
@@ -181,7 +181,7 @@ export function EventDetailPage() {
         {/* Structured Details */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <section className="bg-surface border-engraved p-6 sm:p-8 space-y-4">
-            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.08em] uppercase">
+            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.03em] uppercase">
               Competition Rounds
             </h2>
             <ul className="space-y-3 text-sm text-ivory">
@@ -195,35 +195,7 @@ export function EventDetailPage() {
           </section>
 
           <section className="bg-surface border-engraved p-6 sm:p-8 space-y-4">
-            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.08em] uppercase">
-              Judging Criteria
-            </h2>
-            <ul className="space-y-3 text-sm text-ivory">
-              {event.judging_criteria.map((c) => (
-                <li key={c} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 rotate-45 bg-gold shrink-0" />
-                  <span>{c}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="bg-surface border-engraved p-6 sm:p-8 space-y-4">
-            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.08em] uppercase">
-              Rules & Conduct
-            </h2>
-            <ul className="space-y-3 text-sm text-ivory-muted">
-              {event.rules.map((rule) => (
-                <li key={rule} className="flex items-start gap-2.5">
-                  <ShieldAlert className="h-4 w-4 text-ruby shrink-0 mt-0.5" />
-                  <span>{rule}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="bg-surface border-engraved p-6 sm:p-8 space-y-4">
-            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.08em] uppercase">
+            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.03em] uppercase">
               Requirements & Coordinators
             </h2>
             <ul className="space-y-2 text-sm text-ivory">
@@ -235,7 +207,7 @@ export function EventDetailPage() {
               ))}
             </ul>
             <div className="pt-4 border-t border-antique-gold/25">
-              <p className="text-xs font-heading tracking-[0.18em] text-gold uppercase">
+              <p className="text-xs font-heading tracking-[0.05em] text-gold uppercase">
                 Assigned Coordinators
               </p>
               {eventCoords.length > 0 ? (
@@ -260,6 +232,20 @@ export function EventDetailPage() {
                 </p>
               )}
             </div>
+          </section>
+
+          <section className="md:col-span-2 bg-surface border-engraved p-6 sm:p-8 space-y-4">
+            <h2 className="font-heading text-lg font-semibold text-champagne tracking-[0.03em] uppercase">
+              Rules & Conduct
+            </h2>
+            <ul className="space-y-3 text-sm text-ivory-muted">
+              {event.rules.map((rule) => (
+                <li key={rule} className="flex items-start gap-2.5">
+                  <ShieldAlert className="h-4 w-4 text-ruby shrink-0 mt-0.5" />
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
       </div>

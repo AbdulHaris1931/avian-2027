@@ -33,7 +33,7 @@ export function EventsPage() {
     <div className="bg-obsidian py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1360px]">
         <header className="text-center max-w-2xl mx-auto">
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.06em]">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.01em]">
             The Battleground
           </h1>
           <OrnamentalDivider className="my-5" />
@@ -44,13 +44,13 @@ export function EventsPage() {
 
         {/* Filter Bar */}
         <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-y border-antique-gold/25 py-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {(['all', 'individual', 'team'] as const).map((type) => (
               <button
                 key={type}
                 type="button"
                 onClick={() => setFilterType(type)}
-                className={`px-4 py-2 font-heading text-xs tracking-[0.16em] uppercase border transition-colors cursor-pointer ${
+                className={`min-h-[42px] px-4 py-2 font-heading text-xs tracking-[0.09em] uppercase border transition-colors cursor-pointer ${
                   filterType === type
                     ? 'border-gold bg-gold text-obsidian font-bold'
                     : 'border-antique-gold/40 bg-surface text-ivory hover:border-gold'
@@ -71,7 +71,7 @@ export function EventsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search competition or category…"
-              className="w-full border border-antique-gold/40 bg-surface px-3.5 py-2 text-sm font-ui text-ivory placeholder:text-ivory-muted/60 focus:border-gold focus:outline-none"
+              className="w-full border border-antique-gold/40 bg-surface px-3.5 py-2.5 min-h-[42px] text-base sm:text-sm font-ui text-ivory placeholder:text-ivory-muted/60 focus:border-gold focus:outline-none"
             />
           </div>
         </div>

@@ -49,7 +49,7 @@ export function MobileBottomNav() {
         >
           <span className="flex flex-col items-center justify-center -mt-3 h-13 w-14 rounded-md border border-champagne/70 bg-gold-metallic text-obsidian shadow-[0_6px_20px_rgba(212,175,55,0.35)]">
             <Crown className="h-4.5 w-4.5 stroke-[2.2]" />
-            <span className="font-heading text-[9px] font-bold tracking-[0.08em] uppercase mt-0.5">
+            <span className="font-heading text-[9px] font-bold tracking-[0.03em] uppercase mt-0.5">
               Register
             </span>
           </span>

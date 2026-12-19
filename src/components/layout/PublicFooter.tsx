@@ -19,7 +19,7 @@ export function PublicFooter() {
                 className="h-14 w-14 object-contain"
               />
               <div>
-                <p className="font-heading text-lg font-bold tracking-[0.18em] text-champagne">
+                <p className="font-heading text-lg font-bold tracking-[0.05em] text-champagne">
                   AVIAN 2K27
                 </p>
                 <p className="font-editorial italic text-sm text-gold">
@@ -46,7 +46,7 @@ export function PublicFooter() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-heading text-xs font-semibold tracking-[0.22em] text-gold uppercase mb-4">
+            <h3 className="font-heading text-xs font-semibold tracking-[0.12em] text-gold uppercase mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-sm text-ivory-muted">
@@ -71,7 +71,7 @@ export function PublicFooter() {
 
           {/* Competitions */}
           <div>
-            <h3 className="font-heading text-xs font-semibold tracking-[0.22em] text-gold uppercase mb-4">
+            <h3 className="font-heading text-xs font-semibold tracking-[0.12em] text-gold uppercase mb-4">
               Arenas
             </h3>
             <ul className="space-y-2.5 text-sm text-ivory-muted">
@@ -87,7 +87,7 @@ export function PublicFooter() {
 
           {/* Venue */}
           <div className="space-y-4">
-            <h3 className="font-heading text-xs font-semibold tracking-[0.22em] text-gold uppercase">
+            <h3 className="font-heading text-xs font-semibold tracking-[0.12em] text-gold uppercase">
               Campus &amp; Venue
             </h3>
             <div className="flex items-start gap-2.5 text-sm text-ivory-muted">
@@ -102,7 +102,7 @@ export function PublicFooter() {
               href={config.map_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-heading tracking-[0.16em] uppercase text-gold hover:text-champagne"
+              className="inline-flex items-center gap-1.5 text-xs font-heading tracking-[0.09em] uppercase text-gold hover:text-champagne"
             >
               Open Verified Map <ExternalLink className="h-3.5 w-3.5" />
             </a>

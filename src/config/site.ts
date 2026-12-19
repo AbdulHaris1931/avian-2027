@@ -7,6 +7,19 @@ import type { SiteConfig } from '@/types/avian';
 export const GOOGLE_FORM_REGISTRATION_URL =
   'https://forms.gle/13xC8vRv96nNDjkF8';
 
+/**
+ * Printable hard-copy registration form PDF (served from public/assets/).
+ */
+export const REGISTRATION_FORM_PDF_URL =
+  '/assets/AVIAN-2K27-Registration-Form.pdf';
+
+/**
+ * Official Instagram page for live event updates & announcements.
+ */
+export const LIVE_UPDATES_INSTAGRAM_URL =
+  'https://www.instagram.com/avascmbians?knvt=MXh5bzFyYzN2MTVmdg%3D%3D&utm_source=qr';
+export const LIVE_UPDATES_HANDLE = '@avascmbians';
+
 export const BRAND_ASSETS = {
   avianCrest: '/assets/avian-crest.webp',
   collegeLogo: '/assets/college-logo.webp',
@@ -31,7 +44,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   venue_name: 'Annai Vailankanni Arts and Science College',
   venue_address: 'Bishop Sundaram Campus, Pudukkottai Road, Thanjavur — 613007',
   registration_open: true,
-  brochure_url: '/assets/avian-2k27-rules.pdf',
+  brochure_url: '/assets/AVIAN-2K27-Rules-and-Regulations-1-6.pdf',
   contact_email: 'avian2k27@gmail.com',
   contact_phone: '7339589681 / 9952855525',
   map_url: 'https://maps.google.com/?q=Annai+Vailankanni+Arts+and+Science+College+Thanjavur+613007',
@@ -68,41 +81,40 @@ export const PUBLIC_NAV_LINKS = [
 
 export const GENERAL_RULES_SECTIONS = [
   {
-    id: 'eligibility',
-    title: 'Eligibility & Institutional Verification',
+    id: 'registration',
+    title: 'Registration & Timings',
     items: [
-      'All UG and PG disciplines are allowed to participate.',
-      'Participants must bring a valid College ID card or Bonafide certificate.',
-      'Names of the participants for the events and the faculty accompanying the students must be registered via the official registration form / brochure QR.',
-      'Participation certificate will be provided to every participant.',
+      'Name of the participants for the events and the faculty who accompany the students should be registered via QR scanner in the Brochure.',
+      'Spot registration will be accepted but the participants have to intimate through phone in advance.',
+      'All participants should report to the registration desk before 9.00 A.M. Registration desk will be closed by 10.00 A.M.',
+      'Registration fee Rs.150/- per participant.',
     ],
   },
   {
-    id: 'registration',
-    title: 'Registration Fee, Spot Registration & Team Policy',
+    id: 'eligibility',
+    title: 'Eligibility & Participation',
     items: [
-      'Registration fee is ₹150/- per participant.',
-      'Spot registration will be accepted, but participants have to intimate through phone in advance.',
-      'A participant can take part in only one event — dual registration is not allowed.',
+      'All UG and PG disciplines are allowed to participate.',
+      'Participants should come with college ID or Bona-fide certificate.',
+      'A participant can take part in only one event. Dual registration isn’t allowed.',
       'Any changes in the members of the team after registration will not be allowed.',
     ],
   },
   {
-    id: 'reporting',
-    title: 'Reporting, Desk Timings & Hospitality',
+    id: 'conduct',
+    title: 'Rules, Conduct & Decision',
     items: [
-      'All participants should report to the registration desk before 9:00 A.M. on Wednesday, February 3, 2027.',
-      'The registration desk will be closed by 10:00 A.M.',
-      'Refreshment and lunch will be provided for the participants and the faculty who accompany the students.',
+      'Team members are expected to follow the specific and general rules for smooth conduct of events.',
+      'If any indiscipline moves & issues by any participant/team belonging to any college will end up with the disqualification of the entire team.',
+      'Final decision will be decided by the judges.',
     ],
   },
   {
-    id: 'conduct',
-    title: 'Code of Conduct & Judging',
+    id: 'hospitality',
+    title: 'Certificates & Hospitality',
     items: [
-      'Team members are expected to follow the specific and general rules for the smooth conduct of events.',
-      'If any indiscipline moves or issues are caused by any participant or team belonging to any college, it will result in the disqualification of the entire team.',
-      'Final decision will be decided by the judges and is final and binding.',
+      'Participation certificate will be provided to every participant.',
+      'Refreshment & Lunch will be provided for the participants and the faculties who accompany the students.',
     ],
   },
 ] as const;

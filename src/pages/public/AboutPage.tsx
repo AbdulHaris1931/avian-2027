@@ -21,7 +21,7 @@ export function AboutPage() {
             alt="AVIAN 2K27 Official Crest"
             className="mx-auto h-36 w-36 object-contain"
           />
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.06em]">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.01em]">
             The Legacy of AVIAN 2K27
           </h1>
           <p className="font-editorial italic text-xl sm:text-2xl text-ivory">
@@ -45,7 +45,7 @@ export function AboutPage() {
               { title: 'Institution', text: 'Annai Vailankanni Arts and Science College, Bishop Sundaram Campus, Pudukkottai Road, Thanjavur — 613007.' },
             ].map((item) => (
               <div key={item.title} className="bg-obsidian border border-antique-gold/25 p-5">
-                <h2 className="font-heading text-xs font-bold tracking-[0.2em] text-gold uppercase">
+                <h2 className="font-heading text-xs font-bold tracking-[0.11em] text-gold uppercase">
                   {item.title}
                 </h2>
                 <p className="mt-2 text-sm text-ivory-muted leading-relaxed">{item.text}</p>
@@ -59,7 +59,7 @@ export function AboutPage() {
             href={config.registration_form_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-8 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 transition-all"
+            className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-8 py-3.5 font-heading text-xs font-bold tracking-[0.05em] text-obsidian uppercase rounded-xs hover:brightness-110 transition-all"
           >
             Claim Your Throne — Register Now
             <ExternalLink className="h-3.5 w-3.5" />

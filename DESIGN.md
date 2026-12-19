@@ -22,40 +22,40 @@ colors:
   status-rejected: "#C51A18"
 typography:
   display-hero:
-    fontFamily: Cinzel Decorative
+    fontFamily: Playfair Display
     fontSize: 64px
     fontWeight: 700
     lineHeight: 1.08
-    letterSpacing: 0.06em
+    letterSpacing: -0.01em
   display-section:
-    fontFamily: Cinzel
+    fontFamily: Montserrat
     fontSize: 44px
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.15
-    letterSpacing: 0.08em
+    letterSpacing: 0.05em
   editorial-lg:
-    fontFamily: Cormorant Garamond
+    fontFamily: Playfair Display
     fontSize: 30px
     fontWeight: 500
     lineHeight: 1.3
-    letterSpacing: 0.01em
+    letterSpacing: 0.005em
   body-lg:
-    fontFamily: Manrope
+    fontFamily: Inter
     fontSize: 18px
     fontWeight: 400
     lineHeight: 1.65
-    letterSpacing: 0.01em
+    letterSpacing: 0em
   body-md:
-    fontFamily: Manrope
+    fontFamily: Inter
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.6
   label-royal:
-    fontFamily: Cinzel
+    fontFamily: Montserrat
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: 0.22em
+    letterSpacing: 0.12em
   ui-heading:
     fontFamily: Inter
     fontSize: 24px
@@ -129,11 +129,10 @@ The visual system operates in two cohesive registers sharing one strict Obsidian
 - **Header Neutral (`#FFFFFF`):** Dedicated static white institutional band for the official college banner at the top of public pages.
 
 ## Typography
-- **Display Hero (`Cinzel Decorative`):** Flagship titles (`THE THRONE AWAITS`, event hero titles).
-- **Section Headings (`Cinzel`):** Section titles, countdown digits, royal navigation, and button labels.
-- **Editorial Headings (`Cormorant Garamond`):** Taglines (*Born to Lead. Destined to Rule.*), legacy manifesto quotes, and ceremonial subtitles.
-- **Public Body (`Manrope`):** Clean, legible body copy for rules, FAQs, schedules, and event descriptions.
-- **Forms & Admin (`Inter`):** Registration wizard inputs, participant portal tables, and admin dashboard analytics.
+- **Display Hero (`Playfair Display`):** Classic thick-contrast editorial serif for flagship titles (`THE THRONE AWAITS`, event hero titles, countdown numerals).
+- **Section Headings (`Montserrat`):** Sharp, balanced geometric uppercase headings, royal navigation, buttons, and micro-labels.
+- **Editorial Headings (`Playfair Display` Italic):** Taglines (*Master the Game, Not the Noise*), legacy manifesto quotes, and ceremonial subtitles.
+- **Public Body & UI (`Inter`):** Ultra-crisp, universally legible sans-serif for rules, FAQs, schedules, event descriptions, forms, and UI labels.
 
 ## Layout
 - Max container width: `1360px` (`max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8`).

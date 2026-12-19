@@ -13,7 +13,7 @@ export function CollegeBanner() {
   const [expandedMobile, setExpandedMobile] = useState(false);
 
   return (
-    <div className="relative w-full bg-linear-to-b from-void via-obsidian to-surface border-b border-antique-gold/40 overflow-hidden no-print">
+    <div className="relative w-full bg-linear-to-b from-void via-obsidian to-surface border-b border-antique-gold/40 overflow-hidden pt-[env(safe-area-inset-top)] no-print">
       {/* Subtle Crimson Ambient Glow */}
       <div
         aria-hidden="true"
@@ -107,7 +107,7 @@ export function CollegeBanner() {
 
           {/* Center: Full Official Institutional Typography */}
           <div className="flex-1 text-center space-y-1">
-            <h2 className="font-heading text-xl lg:text-2xl font-bold tracking-[0.1em] text-gold-metallic uppercase leading-tight">
+            <h2 className="font-heading text-xl lg:text-2xl font-bold tracking-[0.05em] text-gold-metallic uppercase leading-tight">
               Annai Vailankanni Arts and Science College
             </h2>
             <p className="text-xs text-ivory/90 font-medium tracking-wide">
@@ -128,11 +128,11 @@ export function CollegeBanner() {
           <div className="flex shrink-0 flex-col items-center justify-center border border-gold/50 bg-linear-to-b from-burgundy/75 to-obsidian px-4 py-2 rounded-xs shadow-[inset_0_1px_0_rgba(245,220,155,0.2)]">
             <div className="flex items-center gap-1.5 text-gold">
               <Award className="h-4 w-4 stroke-[1.75]" />
-              <span className="font-heading text-xs font-bold tracking-[0.18em] text-champagne uppercase">
+              <span className="font-heading text-xs font-bold tracking-[0.05em] text-champagne uppercase">
                 NAAC A+ Grade
               </span>
             </div>
-            <span className="mt-0.5 text-[10px] tracking-[0.16em] text-ivory-muted uppercase">
+            <span className="mt-0.5 text-[10px] tracking-[0.09em] text-ivory-muted uppercase">
               Accredited · 1st Cycle
             </span>
           </div>

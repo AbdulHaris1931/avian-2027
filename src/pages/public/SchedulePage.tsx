@@ -13,7 +13,7 @@ export function SchedulePage() {
     <div className="bg-obsidian py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[960px]">
         <header className="text-center">
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.06em]">
+          <h1 className="font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.01em]">
             The Royal Timeline
           </h1>
           <OrnamentalDivider className="my-5" />
@@ -32,7 +32,7 @@ export function SchedulePage() {
                 className="absolute -left-[41px] sm:-left-[49px] top-6 h-4 w-4 rotate-45 border border-gold bg-crimson"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-heading text-xs tracking-[0.2em] text-gold uppercase">
+                <span className="font-heading text-xs tracking-[0.11em] text-gold uppercase">
                   0{idx + 1} · {item.start_time}
                   {item.end_time ? ` — ${item.end_time}` : ''}
                 </span>

@@ -14,10 +14,10 @@
   --color-ivory: #EEE5D5;
   --color-ivory-muted: #B8AC9B;
 
-  --font-display: "Cinzel Decorative", Georgia, serif;
-  --font-heading: "Cinzel", Georgia, serif;
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-ui: "Inter", system-ui, -apple-system, sans-serif;
 }
 
@@ -29,6 +29,8 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -41,6 +43,15 @@
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
+  }
+
+  .font-display {
+    letter-spacing: -0.01em;
+  }
+
+  .font-editorial {
+    font-weight: 500;
+    letter-spacing: 0.005em;
   }
 
   *:focus-visible {

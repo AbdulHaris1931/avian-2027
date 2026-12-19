@@ -28,7 +28,7 @@ export class ErrorBoundary extends React.Component<
             alt="AVIAN 2K27"
             className="h-20 w-20 object-contain"
           />
-          <h1 className="font-heading text-xl font-bold text-champagne uppercase tracking-[0.14em]">
+          <h1 className="font-heading text-xl font-bold text-champagne uppercase tracking-[0.03em]">
             AVIAN 2K27 — Reload Required
           </h1>
           <p className="max-w-md text-sm text-ivory-muted">
@@ -37,7 +37,7 @@ export class ErrorBoundary extends React.Component<
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="bg-gold-metallic px-6 py-3 font-heading text-xs font-bold tracking-[0.16em] text-obsidian uppercase rounded-xs cursor-pointer"
+            className="bg-gold-metallic px-6 py-3 font-heading text-xs font-bold tracking-[0.09em] text-obsidian uppercase rounded-xs cursor-pointer"
           >
             Reload AVIAN 2K27
           </button>

@@ -15,7 +15,7 @@ export function PublicLayout() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-obsidian text-ivory pb-16 lg:pb-0">
+    <div className="min-h-dvh flex flex-col bg-obsidian text-ivory pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <CollegeBanner />
       <PublicNavbar />
       <main key={pathname} className="flex-1 animate-page-enter">

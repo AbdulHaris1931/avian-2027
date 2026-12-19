@@ -13,8 +13,14 @@ import {
   Calendar,
   ArrowRight,
   IndianRupee,
+  Instagram,
 } from 'lucide-react';
-import { BRAND_ASSETS, GENERAL_RULES_SECTIONS } from '@/config/site';
+import {
+  BRAND_ASSETS,
+  GENERAL_RULES_SECTIONS,
+  LIVE_UPDATES_INSTAGRAM_URL,
+  REGISTRATION_FORM_PDF_URL,
+} from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { CornerFiligree, OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
@@ -58,7 +64,7 @@ export function HomePage() {
 
         {/* Central Crest Stage */}
         <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center text-center">
-          <p className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.26em] text-gold uppercase">
+          <p className="font-heading text-[11px] sm:text-xs font-semibold tracking-[0.03em] text-gold uppercase">
             National Level Management Meet · PG Department of Business Administration
           </p>
           <p className="mt-1.5 font-heading text-[11px] sm:text-xs tracking-[0.55em] text-ivory/80 uppercase">
@@ -82,7 +88,7 @@ export function HomePage() {
             &ldquo;{config.primary_tagline}&rdquo;
           </h1>
 
-          <p className="mt-2 font-heading text-xs sm:text-sm tracking-[0.22em] text-gold uppercase">
+          <p className="mt-2 font-heading text-xs sm:text-sm tracking-[0.12em] text-gold uppercase">
             {config.secondary_tagline}
           </p>
 
@@ -102,21 +108,31 @@ export function HomePage() {
             </span>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 w-full sm:w-auto">
             <a
               href={config.registration_form_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all whitespace-nowrap w-full sm:w-auto"
+              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gold-metallic px-5 sm:px-7 py-3.5 min-h-[46px] font-heading text-xs font-bold tracking-[0.05em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all text-center sm:whitespace-nowrap w-full sm:w-auto"
             >
               Claim Your Throne — Register Now
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a
               href="#battleground"
-              className="inline-flex items-center justify-center gap-2 border border-antique-gold/65 bg-obsidian/85 px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.18em] text-champagne uppercase rounded-xs hover:border-gold hover:bg-burgundy/40 transition-colors whitespace-nowrap w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 border border-antique-gold/65 bg-obsidian/85 px-5 sm:px-6 py-3.5 min-h-[46px] font-heading text-xs font-semibold tracking-[0.05em] text-champagne uppercase rounded-xs hover:border-gold hover:bg-burgundy/40 transition-colors text-center sm:whitespace-nowrap w-full sm:w-auto"
             >
               Explore the Battleground
+            </a>
+            <a
+              href={LIVE_UPDATES_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-ruby/70 bg-burgundy/55 px-5 py-3.5 min-h-[46px] font-heading text-xs font-semibold tracking-[0.05em] text-champagne uppercase rounded-xs hover:border-gold hover:bg-burgundy/80 transition-colors text-center sm:whitespace-nowrap w-full sm:w-auto"
+            >
+              <span className="h-2 w-2 rounded-full bg-ruby animate-pulse shrink-0" aria-hidden="true" />
+              <Instagram className="h-3.5 w-3.5 text-gold shrink-0" />
+              Live Updates
             </a>
           </div>
         </div>
@@ -127,7 +143,7 @@ export function HomePage() {
       {/* ================================================================= */}
       <section className="relative border-y border-antique-gold/30 bg-serpent-scales py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[1100px] text-center">
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[0.14em] text-champagne uppercase">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[0.03em] text-champagne uppercase">
             The Royal Countdown
           </h2>
           <OrnamentalDivider className="my-5" />
@@ -146,7 +162,7 @@ export function HomePage() {
       <section className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian">
         <div className="mx-auto max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <Reveal className="lg:col-span-5 space-y-6">
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.08em] text-champagne leading-tight">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.03em] text-champagne leading-tight">
               The Legacy of <span className="text-gold-metallic">AVIAN</span>
             </h2>
             <p className="font-editorial italic text-2xl text-gold leading-snug pb-1">
@@ -160,7 +176,7 @@ export function HomePage() {
                 className="h-12 w-12 object-contain"
               />
               <div>
-                <p className="font-heading text-xs font-semibold tracking-[0.16em] text-ivory uppercase">
+                <p className="font-heading text-xs font-semibold tracking-[0.09em] text-ivory uppercase">
                   PG Department of Business Administration
                 </p>
                 <p className="text-xs text-ivory-muted">
@@ -185,7 +201,7 @@ export function HomePage() {
                 { title: 'Competitive Excellence', desc: 'Intercollegiate rivalry judged on merit, originality, and precision.' },
               ].map((pillar) => (
                 <div key={pillar.title} className="space-y-1.5">
-                  <h3 className="font-heading text-xs font-bold tracking-[0.16em] text-gold uppercase">
+                  <h3 className="font-heading text-xs font-bold tracking-[0.09em] text-gold uppercase">
                     {pillar.title}
                   </h3>
                   <p className="text-xs text-ivory-muted leading-relaxed">{pillar.desc}</p>
@@ -205,7 +221,7 @@ export function HomePage() {
       >
         <div className="mx-auto max-w-[1360px]">
           <Reveal className="max-w-2xl">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.08em] text-champagne">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[0.03em] text-champagne">
               The Battleground
             </h2>
             <p className="mt-3 text-sm sm:text-base text-ivory-muted leading-relaxed">
@@ -224,7 +240,7 @@ export function HomePage() {
           <div className="mt-10 text-center">
             <Link
               to="/events"
-              className="inline-flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.2em] text-gold uppercase hover:text-champagne transition-colors"
+              className="inline-flex items-center gap-2 font-heading text-xs font-semibold tracking-[0.11em] text-gold uppercase hover:text-champagne transition-colors"
             >
               Inspect Full Competition Directory <ArrowRight className="h-4 w-4" />
             </Link>
@@ -238,7 +254,7 @@ export function HomePage() {
       <section className="cv-auto relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-serpent-scales border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1360px]">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.05em] text-champagne uppercase">
               The Royal Treasures
             </h2>
             <OrnamentalDivider className="my-5" />
@@ -256,7 +272,7 @@ export function HomePage() {
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/60 bg-linear-to-b from-burgundy to-obsidian text-gold">
                       <Icon className="h-7 w-7 stroke-[1.5]" />
                     </div>
-                    <p className="mt-5 font-heading text-[11px] tracking-[0.22em] text-gold uppercase">
+                    <p className="mt-5 font-heading text-[11px] tracking-[0.12em] text-gold uppercase">
                       {prize.subtitle}
                     </p>
                     <h3 className="mt-2 font-heading text-xl font-bold text-champagne">
@@ -277,7 +293,7 @@ export function HomePage() {
       <section className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1000px]">
           <div className="text-center mb-14">
-            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.05em] text-champagne uppercase">
               The Royal Timeline
             </h2>
             <OrnamentalDivider className="my-5" />
@@ -296,7 +312,7 @@ export function HomePage() {
                   />
                   <div className="bg-dark-marble border-engraved p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-heading text-xs tracking-[0.2em] text-gold uppercase">
+                      <span className="font-heading text-xs tracking-[0.11em] text-gold uppercase">
                         Phase 0{idx + 1} · {item.start_time}
                         {item.end_time ? ` — ${item.end_time}` : ''}
                       </span>
@@ -322,7 +338,7 @@ export function HomePage() {
       <section className="cv-auto py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-4 space-y-5">
-            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.08em] text-champagne">
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.03em] text-champagne">
               The Royal Code
             </h2>
             <p className="text-sm text-ivory-muted leading-relaxed">
@@ -333,15 +349,23 @@ export function HomePage() {
                 <a
                   href={config.brochure_url}
                   download="AVIAN-2K27-Rules-and-Regulations.pdf"
-                  className="inline-flex items-center gap-2 bg-gold-metallic px-5 py-3 font-heading text-xs font-bold tracking-[0.16em] text-obsidian uppercase hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-2 bg-gold-metallic px-5 py-3 font-heading text-xs font-bold tracking-[0.09em] text-obsidian uppercase hover:brightness-110 transition-all"
                 >
                   <Download className="h-4 w-4" />
                   Download Rules PDF
                 </a>
               )}
+              <a
+                href={REGISTRATION_FORM_PDF_URL}
+                download="AVIAN-2K27-Registration-Form.pdf"
+                className="inline-flex items-center gap-2 border border-gold/65 bg-surface px-5 py-3 font-heading text-xs font-semibold tracking-[0.09em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+              >
+                <Download className="h-4 w-4" />
+                Registration Form (PDF)
+              </a>
               <Link
                 to="/rules"
-                className="inline-flex items-center gap-2 border border-gold/65 bg-surface px-5 py-3 font-heading text-xs tracking-[0.16em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+                className="inline-flex items-center gap-2 border border-antique-gold/55 bg-obsidian px-5 py-3 font-heading text-xs tracking-[0.09em] text-ivory-muted uppercase hover:border-gold hover:text-champagne transition-colors"
               >
                 <ScrollText className="h-4 w-4" />
                 View All Rules
@@ -392,7 +416,7 @@ export function HomePage() {
       <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1360px]">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.05em] text-champagne uppercase">
               The Royal Council
             </h2>
             <OrnamentalDivider className="my-5" />
@@ -405,7 +429,7 @@ export function HomePage() {
             <div className="mt-12 space-y-10">
               {/* HOD & Convener */}
               <div className="mx-auto max-w-md">
-                <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-3">
+                <p className="text-center font-heading text-xs tracking-[0.13em] text-gold uppercase mb-3">
                   HOD &amp; Convener
                 </p>
                 {coordinators
@@ -418,7 +442,7 @@ export function HomePage() {
                       <h3 className="font-heading text-xl sm:text-2xl font-bold text-champagne tracking-[0.06em]">
                         {member.full_name}
                       </h3>
-                      <p className="mt-1 text-xs text-gold uppercase tracking-[0.16em]">
+                      <p className="mt-1 text-xs text-gold uppercase tracking-[0.09em]">
                         {member.designation}
                       </p>
                       {member.department && (
@@ -430,7 +454,7 @@ export function HomePage() {
 
               {/* Staff Co-ordinators */}
               <div>
-                <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-4">
+                <p className="text-center font-heading text-xs tracking-[0.13em] text-gold uppercase mb-4">
                   Staff Co-ordinators
                 </p>
                 <div className="mx-auto max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -457,21 +481,21 @@ export function HomePage() {
 
               {/* Student Co-ordinators */}
               <div>
-                <p className="text-center font-heading text-xs tracking-[0.24em] text-gold uppercase mb-4">
+                <p className="text-center font-heading text-xs tracking-[0.13em] text-gold uppercase mb-4">
                   Student Co-ordinators
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
                   {coordinators
                     .filter((c) => c.group_type === 'student')
                     .map((member) => (
-                      <div key={member.id} className="bg-dark-marble border-engraved p-4 text-center">
+                      <div key={member.id} className="bg-dark-marble border-engraved p-3.5 sm:p-4 text-center">
                         <h3 className="font-heading text-xs sm:text-sm font-semibold text-champagne leading-snug">
                           {member.full_name}
                         </h3>
                         {member.phone && (
                           <a
                             href={`tel:${member.phone}`}
-                            className="mt-2.5 inline-flex items-center justify-center gap-1 text-[11px] sm:text-xs text-gold hover:text-champagne transition-colors"
+                            className="mt-2.5 inline-flex items-center justify-center gap-1 text-[11px] sm:text-xs text-gold hover:text-champagne transition-colors tabular-nums whitespace-nowrap min-h-[36px]"
                           >
                             <Phone className="h-3 w-3 shrink-0" />
                             <span>{member.phone}</span>
@@ -491,7 +515,7 @@ export function HomePage() {
       {/* ================================================================= */}
       <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#050303] border-t border-antique-gold/25">
         <div className="mx-auto max-w-[1200px] text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
+          <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.05em] text-champagne uppercase">
             Hall of Champions
           </h2>
           <OrnamentalDivider className="my-5" />
@@ -500,7 +524,7 @@ export function HomePage() {
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
               {results.slice(0, 6).map((res) => (
                 <div key={res.id} className="bg-dark-marble border-engraved p-6">
-                  <p className="font-heading text-[10px] tracking-[0.2em] text-gold uppercase">
+                  <p className="font-heading text-[10px] tracking-[0.11em] text-gold uppercase">
                     {res.event_title} · {res.position.replace(/_/g, ' ')}
                   </p>
                   <h3 className="mt-2 font-heading text-xl font-bold text-champagne">
@@ -514,12 +538,22 @@ export function HomePage() {
           ) : (
             <div className="mx-auto mt-8 max-w-2xl bg-obsidian border-engraved p-8 sm:p-10">
               <Trophy className="mx-auto h-10 w-10 text-gold/80 stroke-[1.4]" />
-              <p className="mt-4 font-heading text-lg tracking-[0.16em] text-champagne uppercase">
+              <p className="mt-4 font-heading text-lg tracking-[0.09em] text-champagne uppercase">
                 Results Coming Soon
               </p>
               <p className="mt-2 text-sm text-ivory-muted leading-relaxed">
                 Competition winners and runners-up will be immortalized here as soon as administrators publish verified event results.
               </p>
+              <a
+                href={LIVE_UPDATES_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center justify-center gap-2 border border-ruby/70 bg-burgundy/55 px-5 py-2.5 font-heading text-xs font-semibold tracking-[0.06em] text-champagne uppercase rounded-xs hover:border-gold hover:bg-burgundy/80 transition-colors"
+              >
+                <span className="h-2 w-2 rounded-full bg-ruby animate-pulse shrink-0" aria-hidden="true" />
+                <Instagram className="h-3.5 w-3.5 text-gold shrink-0" />
+                Follow Live Updates on Instagram
+              </a>
             </div>
           )}
         </div>
@@ -531,7 +565,7 @@ export function HomePage() {
       <section className="cv-auto py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-obsidian border-t border-antique-gold/25">
         <div className="mx-auto max-w-[960px]">
           <div className="text-center mb-12">
-            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.1em] text-champagne uppercase">
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.05em] text-champagne uppercase">
               Frequently Asked Questions
             </h2>
             <OrnamentalDivider className="my-5" />
@@ -576,7 +610,7 @@ export function HomePage() {
         <div className="mx-auto max-w-[1200px] grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           <div className="bg-dark-marble border-engraved p-8 sm:p-10 flex flex-col justify-between space-y-6">
             <div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-semibold tracking-[0.08em] text-champagne">
+              <h2 className="font-heading text-2xl sm:text-3xl font-semibold tracking-[0.03em] text-champagne">
                 Venue & Campus
               </h2>
               <div className="mt-6 flex items-start gap-3 text-ivory">
@@ -599,13 +633,13 @@ export function HomePage() {
                 href={config.map_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-gold/60 bg-obsidian px-5 py-2.5 font-heading text-xs tracking-[0.16em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+                className="inline-flex items-center gap-2 border border-gold/60 bg-obsidian px-5 py-2.5 font-heading text-xs tracking-[0.09em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
               >
                 Open Verified Map <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 border border-antique-gold/40 px-5 py-2.5 font-heading text-xs tracking-[0.16em] text-ivory-muted uppercase hover:text-champagne"
+                className="inline-flex items-center gap-2 border border-antique-gold/40 px-5 py-2.5 font-heading text-xs tracking-[0.09em] text-ivory-muted uppercase hover:text-champagne"
               >
                 Contact Desk
               </Link>
@@ -614,7 +648,7 @@ export function HomePage() {
 
           <div className="bg-obsidian border-engraved p-8 sm:p-10 flex flex-col justify-between space-y-5">
             <div>
-              <h3 className="font-heading text-xl font-semibold tracking-[0.08em] text-champagne">
+              <h3 className="font-heading text-xl font-semibold tracking-[0.03em] text-champagne">
                 Official Organizing Desk
               </h3>
               <p className="mt-2 text-sm text-ivory-muted leading-relaxed">
@@ -659,21 +693,29 @@ export function HomePage() {
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 text-gold/[0.06] stroke-[1]"
         />
         <Reveal className="relative z-10 mx-auto max-w-3xl">
-          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.08em] text-gold-metallic">
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[0.01em] text-gold-metallic">
             THE THRONE AWAITS.
           </h2>
           <p className="mt-5 font-editorial italic text-xl sm:text-2xl text-ivory">
             The stage is set. The challenge awaits. Are you ready to rise?
           </p>
-          <div className="mt-9">
+          <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href={config.registration_form_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.2em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all"
+              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 bg-gold-metallic px-9 py-4 font-heading text-xs sm:text-sm font-bold tracking-[0.11em] text-obsidian uppercase rounded-xs hover:brightness-110 active:scale-[0.98] transition-all w-full sm:w-auto"
             >
               Register for AVIAN 2K27
               <ExternalLink className="h-4 w-4" />
+            </a>
+            <a
+              href={REGISTRATION_FORM_PDF_URL}
+              download="AVIAN-2K27-Registration-Form.pdf"
+              className="inline-flex items-center justify-center gap-2 border border-gold/60 bg-obsidian/90 px-7 py-4 font-heading text-xs sm:text-sm font-semibold tracking-[0.1em] text-champagne uppercase rounded-xs hover:bg-gold hover:text-obsidian transition-colors w-full sm:w-auto"
+            >
+              <Download className="h-4 w-4" />
+              Hard-Copy Form (PDF)
             </a>
           </div>
         </Reveal>

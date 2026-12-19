@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Clock, Download, ExternalLink, ShieldAlert, Users } from 'lucide-react';
-import { GENERAL_RULES_SECTIONS } from '@/config/site';
+import { GENERAL_RULES_SECTIONS, REGISTRATION_FORM_PDF_URL } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
@@ -20,28 +20,36 @@ export function RulesPage() {
     <div className="bg-obsidian py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1040px] space-y-12">
         <header className="text-center">
-          <p className="font-heading text-xs tracking-[0.24em] text-gold uppercase">
+          <p className="font-heading text-xs tracking-[0.13em] text-gold uppercase">
             PG Department of Business Administration
           </p>
-          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.06em]">
+          <h1 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-gold-metallic tracking-[0.01em]">
             The Royal Code
           </h1>
           <OrnamentalDivider className="my-5" />
           <p className="text-sm sm:text-base text-ivory-muted max-w-2xl mx-auto">
             Official general instructions and event-wise rules &amp; regulations governing all AVIAN 2K27 competitions.
           </p>
-          {config.brochure_url && (
-            <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {config.brochure_url && (
               <a
                 href={config.brochure_url}
                 download="AVIAN-2K27-Rules-and-Regulations.pdf"
-                className="inline-flex items-center gap-2 border border-gold/65 bg-surface px-6 py-3 font-heading text-xs font-semibold tracking-[0.18em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+                className="inline-flex items-center gap-2 border border-gold/65 bg-surface px-6 py-3 font-heading text-xs font-semibold tracking-[0.05em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
               >
                 <Download className="h-4 w-4" />
                 Download Official Rules PDF
               </a>
-            </div>
-          )}
+            )}
+            <a
+              href={REGISTRATION_FORM_PDF_URL}
+              download="AVIAN-2K27-Registration-Form.pdf"
+              className="inline-flex items-center gap-2 border border-antique-gold/60 bg-obsidian px-6 py-3 font-heading text-xs font-semibold tracking-[0.05em] text-ivory uppercase hover:border-gold hover:text-champagne transition-colors"
+            >
+              <Download className="h-4 w-4 text-gold" />
+              Hard-Copy Registration Form
+            </a>
+          </div>
         </header>
 
         {/* General Instructions */}
@@ -50,14 +58,14 @@ export function RulesPage() {
             <h2 className="font-heading text-lg sm:text-xl font-semibold tracking-[0.12em] text-champagne uppercase">
               General Instructions
             </h2>
-            <span className="font-heading text-[11px] tracking-[0.18em] text-gold uppercase">
+            <span className="font-heading text-[11px] tracking-[0.05em] text-gold uppercase">
               Mandatory for All Colleges
             </span>
           </div>
 
           {GENERAL_RULES_SECTIONS.map((sec, idx) => (
             <section key={sec.id} className="bg-dark-marble border-engraved p-6 sm:p-8">
-              <p className="font-heading text-xs tracking-[0.22em] text-gold uppercase">
+              <p className="font-heading text-xs tracking-[0.12em] text-gold uppercase">
                 Article 0{idx + 1}
               </p>
               <h3 className="mt-1 font-heading text-xl font-semibold text-champagne">{sec.title}</h3>
@@ -81,7 +89,7 @@ export function RulesPage() {
             <h2 className="font-heading text-lg sm:text-xl font-semibold tracking-[0.12em] text-champagne uppercase">
               Events — Rules &amp; Regulations
             </h2>
-            <span className="font-heading text-[11px] tracking-[0.18em] text-gold uppercase">
+            <span className="font-heading text-[11px] tracking-[0.05em] text-gold uppercase">
               All {events.length} Official Arenas
             </span>
           </div>
@@ -143,7 +151,7 @@ export function RulesPage() {
                               key={sub.title}
                               className="border border-antique-gold/30 bg-surface p-3 space-y-0.5"
                             >
-                              <p className="font-heading text-[10px] tracking-[0.16em] text-gold uppercase">
+                              <p className="font-heading text-[10px] tracking-[0.09em] text-gold uppercase">
                                 {sub.category}
                               </p>
                               <p className="font-heading text-sm font-semibold text-champagne">
@@ -171,7 +179,7 @@ export function RulesPage() {
                         </span>
                         <Link
                           to={`/events/${evt.slug}`}
-                          className="inline-flex items-center gap-1.5 font-heading text-xs tracking-[0.16em] text-gold uppercase hover:text-champagne transition-colors"
+                          className="inline-flex items-center gap-1.5 font-heading text-xs tracking-[0.09em] text-gold uppercase hover:text-champagne transition-colors"
                         >
                           Open Full Arena Page <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
@@ -189,17 +197,25 @@ export function RulesPage() {
             <a
               href={config.brochure_url}
               download="AVIAN-2K27-Rules-and-Regulations.pdf"
-              className="inline-flex items-center justify-center gap-2 border border-gold/65 bg-surface px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.18em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
+              className="inline-flex items-center justify-center gap-2 border border-gold/65 bg-surface px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.05em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
             >
               <Download className="h-4 w-4" />
               Download Official Rules PDF
             </a>
           )}
           <a
+            href={REGISTRATION_FORM_PDF_URL}
+            download="AVIAN-2K27-Registration-Form.pdf"
+            className="inline-flex items-center justify-center gap-2 border border-antique-gold/60 bg-obsidian px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.05em] text-ivory uppercase hover:border-gold hover:text-champagne transition-colors"
+          >
+            <Download className="h-4 w-4 text-gold" />
+            Hard-Copy Registration Form
+          </a>
+          <a
             href={config.registration_form_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.18em] text-obsidian uppercase hover:brightness-110 transition-all"
+            className="inline-flex items-center justify-center gap-2 bg-gold-metallic px-7 py-3.5 font-heading text-xs font-bold tracking-[0.05em] text-obsidian uppercase hover:brightness-110 transition-all"
           >
             Proceed to Registration
             <ExternalLink className="h-3.5 w-3.5" />
