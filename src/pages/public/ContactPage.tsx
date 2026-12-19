@@ -3,7 +3,7 @@ import {
   LIVE_UPDATES_HANDLE,
   LIVE_UPDATES_INSTAGRAM_URL,
   OFFICIAL_SOCIALS,
-  REGISTRATION_FORM_PDF_URL,
+  REGISTRATION_FORM_DOCX_URL,
 } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -56,12 +56,12 @@ export function ContactPage() {
                 View on Google Maps <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <a
-                href={REGISTRATION_FORM_PDF_URL}
-                download="AVIAN-2K27-Registration-Form.pdf"
+                href={REGISTRATION_FORM_DOCX_URL}
+                download="AVIAN-2K27-Registration-Form.docx"
                 className="inline-flex items-center gap-2 border border-antique-gold/60 bg-obsidian px-5 py-2.5 font-heading text-xs tracking-[0.09em] text-ivory uppercase hover:border-gold hover:text-champagne transition-colors"
               >
                 <Download className="h-3.5 w-3.5 text-gold" />
-                Registration Form (PDF)
+                Registration Form (DOCX)
               </a>
             </div>
           </section>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Clock, Download, ExternalLink, ShieldAlert, Users } from 'lucide-react';
-import { GENERAL_RULES_SECTIONS, REGISTRATION_FORM_PDF_URL } from '@/config/site';
+import { GENERAL_RULES_SECTIONS, REGISTRATION_FORM_DOCX_URL } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { OrnamentalDivider } from '@/components/cinematic/OrnamentalDivider';
@@ -42,8 +42,8 @@ export function RulesPage() {
               </a>
             )}
             <a
-              href={REGISTRATION_FORM_PDF_URL}
-              download="AVIAN-2K27-Registration-Form.pdf"
+              href={REGISTRATION_FORM_DOCX_URL}
+              download="AVIAN-2K27-Registration-Form.docx"
               className="inline-flex items-center gap-2 border border-antique-gold/60 bg-obsidian px-6 py-3 font-heading text-xs font-semibold tracking-[0.05em] text-ivory uppercase hover:border-gold hover:text-champagne transition-colors"
             >
               <Download className="h-4 w-4 text-gold" />
@@ -204,8 +204,8 @@ export function RulesPage() {
             </a>
           )}
           <a
-            href={REGISTRATION_FORM_PDF_URL}
-            download="AVIAN-2K27-Registration-Form.pdf"
+            href={REGISTRATION_FORM_DOCX_URL}
+            download="AVIAN-2K27-Registration-Form.docx"
             className="inline-flex items-center justify-center gap-2 border border-antique-gold/60 bg-obsidian px-6 py-3.5 font-heading text-xs font-semibold tracking-[0.05em] text-ivory uppercase hover:border-gold hover:text-champagne transition-colors"
           >
             <Download className="h-4 w-4 text-gold" />

@@ -8,10 +8,10 @@ export const GOOGLE_FORM_REGISTRATION_URL =
   'https://forms.gle/13xC8vRv96nNDjkF8';
 
 /**
- * Printable hard-copy registration form PDF (served from public/assets/).
+ * Printable hard-copy registration form DOCX (served from public/assets/).
  */
-export const REGISTRATION_FORM_PDF_URL =
-  '/assets/AVIAN-2K27-Registration-Form.pdf';
+export const REGISTRATION_FORM_DOCX_URL =
+  '/assets/AVIAN-2K27-Registration-Form.docx';
 
 /**
  * Official Instagram page for live event updates & announcements.

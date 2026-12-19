@@ -19,7 +19,7 @@ import {
   BRAND_ASSETS,
   GENERAL_RULES_SECTIONS,
   LIVE_UPDATES_INSTAGRAM_URL,
-  REGISTRATION_FORM_PDF_URL,
+  REGISTRATION_FORM_DOCX_URL,
 } from '@/config/site';
 import { useSite } from '@/context/SiteContext';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
@@ -356,12 +356,12 @@ export function HomePage() {
                 </a>
               )}
               <a
-                href={REGISTRATION_FORM_PDF_URL}
-                download="AVIAN-2K27-Registration-Form.pdf"
+                href={REGISTRATION_FORM_DOCX_URL}
+                download="AVIAN-2K27-Registration-Form.docx"
                 className="inline-flex items-center gap-2 border border-gold/65 bg-surface px-5 py-3 font-heading text-xs font-semibold tracking-[0.09em] text-champagne uppercase hover:bg-gold hover:text-obsidian transition-colors"
               >
                 <Download className="h-4 w-4" />
-                Registration Form (PDF)
+                Registration Form (DOCX)
               </a>
               <Link
                 to="/rules"
@@ -710,12 +710,12 @@ export function HomePage() {
               <ExternalLink className="h-4 w-4" />
             </a>
             <a
-              href={REGISTRATION_FORM_PDF_URL}
-              download="AVIAN-2K27-Registration-Form.pdf"
+              href={REGISTRATION_FORM_DOCX_URL}
+              download="AVIAN-2K27-Registration-Form.docx"
               className="inline-flex items-center justify-center gap-2 border border-gold/60 bg-obsidian/90 px-7 py-4 font-heading text-xs sm:text-sm font-semibold tracking-[0.1em] text-champagne uppercase rounded-xs hover:bg-gold hover:text-obsidian transition-colors w-full sm:w-auto"
             >
               <Download className="h-4 w-4" />
-              Hard-Copy Form (PDF)
+              Hard-Copy Form (DOCX)
             </a>
           </div>
         </Reveal>
