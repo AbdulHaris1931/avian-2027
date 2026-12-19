@@ -44,7 +44,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   venue_name: 'Annai Vailankanni Arts and Science College',
   venue_address: 'Bishop Sundaram Campus, Pudukkottai Road, Thanjavur — 613007',
   registration_open: true,
-  brochure_url: '/assets/AVIAN-2K27-Rules-and-Regulations-1-6.pdf',
+  brochure_url: '/assets/AVIAN-2K27-Rules-and-Regulations.pdf',
   contact_email: 'avian2k27@gmail.com',
   contact_phone: '7339589681 / 9952855525',
   map_url: 'https://maps.google.com/?q=Annai+Vailankanni+Arts+and+Science+College+Thanjavur+613007',
